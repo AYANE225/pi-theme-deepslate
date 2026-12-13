@@ -4,7 +4,7 @@
   "name": "深板岩之夜 Deepslate",
   "version": "1.0.0",
   "author": "Deepslate contributors",
-  "description": "深板岩暗色工作台，搭配像素矿脉、经验绿和钻石青。",
+  "description": "Free dark pixel-art theme with live context XP and semantic session icons.",
   "main": "main.js",
   "permissions": [
     "ui.theme"
@@ -25,5 +25,13 @@
         "path": "deepslate.css"
       }
     ]
+  },
+  "icon": "assets/icon.png",
+  "homepage": "https://github.com/AYANE225/pi-theme-deepslate",
+  "i18n": {
+    "zh-CN": {
+      "name": "深板岩之夜",
+      "description": "免费暗色像素主题，带上下文经验条与语义化会话状态图标。"
+    }
   }
 }
