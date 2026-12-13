@@ -9,8 +9,8 @@ A quiet underground workspace inspired by block-building games, with a deep slat
 ## Features
 
 - **Meaningful session indicators:** distinct pixel icons for running, permission required, completed, and failed sessions.
-- **Live context XP bar:** reflects the context percentage already shown by PI-Desktop, including its configured used/remaining display; hides when the percentage is unavailable.
-- **Pixel-art controls:** tactile slate buttons and a subtle block-textured workspace.
+- **Live context XP bar:** always measures used context, even when PI-Desktop is set to display remaining capacity; it grows as context fills and hides when usage is unavailable.
+- **Cohesive pixel windows:** square-edged frames, slate headers, bevelled menus, settings cards and selectors carry the block-world style across dialogs.
 - **Readable by design:** a licensed Unicode bitmap font is limited to navigation and selected controls; body copy and code retain their regular fonts.
 - **Respects your setup:** never overrides the system mouse cursor.
 - **Minimal access:** styling only, with `ui.theme` permission; no network access.
