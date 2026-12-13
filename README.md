@@ -1,17 +1,38 @@
 # 深板岩之夜 · Deepslate
 
-适用于 PI-Desktop 的暗色像素主题。侧栏上的沙漏、锁、勾和叉分别表示运行、等待授权、完成和失败。输入框下方的经验条跟随客户端显示的已用或剩余上下文百分比。支持中英文界面中的整数百分比，读不到时自动隐藏。
+A free, open-source dark pixel-art theme for PI-Desktop.
 
-点阵字体仅用于导航和部分控件。保留系统指针、正文和代码字体。插件只申请 `ui.theme` 权限，不需要网络。
+![Deepslate theme preview](assets/preview.png)
 
-## 安装与开发
+A quiet underground workspace inspired by block-building games, with a deep slate palette, turquoise mineral accents and restrained experience-green highlights. This independent theme uses original procedurally drawn artwork; it contains no game textures, logos, or custom mouse pointers.
 
-在仓库根目录使用 PI-Desktop 的 `pi-plugin pack` 打包，在插件页导入生成的 `.piplug`，再到外观设置选择「深板岩之夜」。样式和资源内嵌在 `deepslate.css` 中，修改后请确保文件不超过 262144 字节。界面选择器可能随客户端版本变化。
+## Features
+
+- **Meaningful session indicators:** distinct pixel icons for running, permission required, completed, and failed sessions.
+- **Live context XP bar:** reflects the context percentage already shown by PI-Desktop, including its configured used/remaining display; hides when the percentage is unavailable.
+- **Pixel-art controls:** tactile slate buttons and a subtle block-textured workspace.
+- **Readable by design:** a licensed Unicode bitmap font is limited to navigation and selected controls; body copy and code retain their regular fonts.
+- **Respects your setup:** never overrides the system mouse cursor.
+- **Minimal access:** styling only, with `ui.theme` permission; no network access.
+
+## 安装
+
+下载 [最新 `.piplug` 安装包](https://github.com/AYANE225/pi-theme-deepslate/releases/latest)，在 PI-Desktop 的插件页面选择从本地文件安装，然后到**设置 → 外观 → 主题**选择「深板岩之夜 Deepslate」。浏览源码也可直接从仓库克隆。
+
+## 构建
+
+本项目使用 PI-Desktop 原生主题插件格式。用官方 `pi-plugin pack` 工具校验并打包插件目录；生成的安装包位于 `dist/`。主题 CSS 包含内嵌字体与原创像素纹理，请保持小于 PI-Desktop 当前 256 KiB CSS 限制。
+
+## 兼容性
+
+为 PI-Desktop `>=0.15.6` 制作。会话状态标记、上下文显示和控件样式依赖客户端 UI；未来版本可能调整相关界面。未读到上下文百分比时，XP 条会自动隐藏。高对比度模式下会保留客户端默认状态指示。
+
+## 许可与鸣谢
+
+原创 CSS 和像素美术以 MIT License 发布，见 [LICENSE](LICENSE)。内嵌的 **Deepslate Grid** 字体是 GNU Unifont 15.1.05 的常用字符子集，由 Roman Czyborra、Paul Hardy 与 GNU Unifont 贡献者创作；字体以 SIL Open Font License 1.1 发布。上游许可全文见 [Unifont-LICENSE.txt](Unifont-LICENSE.txt)。
+
+所有图块和徽标均为独立绘制的原创作品，不包含 Minecraft 客户端贴图、游戏截图或商标。本项目免费开放，不对插件、素材或安装包收费。
 
 ## English
 
-A dark pixel theme for PI-Desktop. The XP bar mirrors the displayed context percentage. Sidebar icons distinguish running, permission requests, completion and failure. The theme leaves system cursors and body text alone. Run `pi-plugin pack` from the repository root, install the resulting package in PI-Desktop and select Deepslate in Appearance.
-
-## License
-
-Original styles and artwork are MIT licensed. No game textures or custom cursors are included. The embedded Deepslate Grid font is a renamed WOFF2 subset derived from [GNU Unifont 15.1.05](https://unifoundry.com/unifont/) by Roman Czyborra, Paul Hardy and contributors. The font is distributed under SIL OFL 1.1. See [Unifont-LICENSE.txt](Unifont-LICENSE.txt) for the upstream license text.
+Deepslate is an independent, free and open-source theme. Its generated pixel art is original and does not redistribute game assets. The XP bar mirrors the context percentage displayed by the host app. Session state icons correspond to their actual function. It preserves system cursors, readable body typography and code fonts. See the license notices above for font attribution and licensing.
