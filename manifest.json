@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "community.deepslate.pixel-theme",
+  "name": "深板岩之夜 Deepslate",
+  "version": "1.0.0",
+  "author": "Deepslate contributors",
+  "description": "深板岩暗色工作台，搭配像素矿脉、经验绿和钻石青。",
+  "main": "main.js",
+  "permissions": [
+    "ui.theme"
+  ],
+  "categories": [
+    "theme"
+  ],
+  "safetyNotes": "仅提供本地 CSS 主题。",
+  "engines": {
+    "piDesktop": ">=0.15.6"
+  },
+  "contributes": {
+    "themes": [
+      {
+        "id": "deepslate",
+        "label": "深板岩之夜 Deepslate",
+        "base": "dark",
+        "path": "deepslate.css"
+      }
+    ]
+  }
+}
