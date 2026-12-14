@@ -438,6 +438,18 @@
       const copyButton = document.getElementById('copy-id');
       const pluginId = document.getElementById('plugin-id');
       const feedback = document.getElementById('copy-feedback');
+      const fallbackCopy = (text) => {
+        const temporaryInput = document.createElement('textarea');
+        temporaryInput.value = text;
+        temporaryInput.setAttribute('readonly', '');
+        temporaryInput.style.position = 'fixed';
+        temporaryInput.style.opacity = '0';
+        document.body.appendChild(temporaryInput);
+        temporaryInput.select();
+        const copied = document.execCommand('copy');
+        temporaryInput.remove();
+        return copied;
+      };
       copyButton.addEventListener('click', async () => {
         const text = pluginId.textContent.trim();
         copyButton.disabled = true;
@@ -446,18 +458,13 @@
         feedback.textContent = '正在复制插件 ID…';
         try {
           if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const temporaryInput = document.createElement('textarea');
-            temporaryInput.value = text;
-            temporaryInput.setAttribute('readonly', '');
-            temporaryInput.style.position = 'fixed';
-            temporaryInput.style.opacity = '0';
-            document.body.appendChild(temporaryInput);
-            temporaryInput.select();
-            const copied = document.execCommand('copy');
-            temporaryInput.remove();
-            if (!copied) throw new Error('copy unavailable');
+            try {
+              await navigator.clipboard.writeText(text);
+            } catch {
+              if (!fallbackCopy(text)) throw new Error('copy unavailable');
+            }
+          } else if (!fallbackCopy(text)) {
+            throw new Error('copy unavailable');
           }
           feedback.dataset.state = 'success';
           feedback.textContent = '已复制。';
