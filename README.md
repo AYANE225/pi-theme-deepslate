@@ -23,7 +23,11 @@
 </div>
 
 <p align="center">
-  <a href="assets/preview.png"><img src="assets/preview.png" alt="深板岩之夜主题界面预览" width="100%"></a>
+  <a href="docs/assets/preview-rich.png"><img src="docs/assets/preview-rich.png" alt="深板岩之夜像素矿洞封面，展示 PI-Desktop 侧栏、上下文经验条和四种会话状态" width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="assets/preview.png">查看完整界面截图</a>
 </p>
 
 ## 一座安静的数字矿洞

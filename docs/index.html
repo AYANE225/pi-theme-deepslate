@@ -32,7 +32,6 @@
     html { scroll-behavior: smooth; scroll-padding-top: 92px; }
     body {
       margin: 0;
-      min-width: 320px;
       color: var(--ink);
       background:
         radial-gradient(ellipse at 76% 4%, #18302e30, transparent 38rem),
@@ -105,11 +104,11 @@
     .hero-note span { display: inline-flex; align-items: center; gap: 7px; }
     .hero-note span::before { content: ""; width: 5px; height: 5px; background: var(--green); box-shadow: 2px 2px 0 #000; }
 
-    .preview-wrap { position: relative; min-width: 0; padding: 13px; background: linear-gradient(135deg, #393a3d, #171719 32%, #28282c 80%); box-shadow: var(--bevel), var(--shadow); }
+    .preview-wrap { position: relative; min-width: 0; margin: 0; padding: 13px; background: linear-gradient(135deg, #393a3d, #171719 32%, #28282c 80%); box-shadow: var(--bevel), var(--shadow); }
     .preview-wrap::before, .preview-wrap::after { position: absolute; z-index: 2; content: ""; width: 18px; height: 18px; pointer-events: none; }
     .preview-wrap::before { top: -5px; left: 24px; border-top: 2px solid var(--green); border-left: 2px solid var(--green); }
     .preview-wrap::after { right: 24px; bottom: -5px; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); }
-    .preview-window { border: 1px solid #000; background: #09090a; box-shadow: inset 0 0 0 1px #ffffff10; }
+    .preview-window { display: block; cursor: zoom-in; border: 1px solid #000; background: #09090a; box-shadow: inset 0 0 0 1px #ffffff10; }
     .window-bar { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border-bottom: 1px solid #000; background: #222226; color: #a5a5aa; font: 10px var(--mono); }
     .window-dot { width: 7px; height: 7px; background: #66666a; }
     .window-dot:first-child { background: var(--green); }
@@ -117,10 +116,8 @@
     .preview-image { display: block; width: 100%; height: auto; background: #101012; }
     .preview-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid #ffffff16; background: #171719; color: var(--muted); font-size: 11px; }
     .preview-caption b { color: var(--green); font: 10px var(--mono); letter-spacing: .06em; }
-    .floating-chip { position: absolute; right: -21px; bottom: 59px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #6b6b70; background: #1c1c1f; box-shadow: 4px 4px 0 #080809; font: 10px var(--mono); }
-    .floating-chip .chip-mark { width: 9px; height: 9px; background: var(--green); box-shadow: 2px 2px 0 #405b31; }
-    .floating-chip strong { display: block; color: var(--ink); font-weight: 600; }
-    .floating-chip small { display: block; margin-top: 2px; color: var(--muted); }
+    .preview-caption a { color: var(--teal); font-size: 12px; }
+    .preview-caption a:hover, .preview-window:hover .window-bar { color: var(--green-bright); }
 
     .fact-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line-soft); background: #ffffff03; }
     .fact { min-width: 0; padding: 21px 24px; border-right: 1px solid var(--line-soft); }
@@ -224,7 +221,6 @@
       .hero { grid-template-columns: minmax(0, 1fr); gap: 42px; padding-top: 62px; }
       .hero-copy { max-width: 650px; }
       .preview-wrap { width: min(100%, 650px); margin-inline: auto; }
-      .floating-chip { right: -9px; bottom: 44px; }
       .fact-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fact:nth-child(2) { border-right: 0; }
       .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
@@ -246,7 +242,6 @@
       .hero-intro { font-size: 14px; }
       .button { min-height: 44px; padding-inline: 13px; font-size: 12px; }
       .preview-wrap { padding: 9px; }
-      .floating-chip { right: 2px; bottom: 40px; padding: 8px; }
       .fact { padding: 15px 12px; }
       .fact-value { font-size: 12px; }
       .section { padding-block: 70px; }
@@ -304,15 +299,14 @@
         </div>
 
         <figure class="preview-wrap reveal reveal-delay-1">
-          <div class="preview-window">
-            <div class="window-bar" aria-hidden="true"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span>PI-DESKTOP / THEME PREVIEW</span></div>
-            <img class="preview-image" src="assets/preview.png" alt="深板岩之夜主题在 PI-Desktop 中的界面预览">
-          </div>
-          <figcaption class="preview-caption"><span>板岩色调 · 像素边框 · 安静工作区</span><b>BUILD 1.0.3</b></figcaption>
-          <div class="floating-chip" aria-label="主题能力：上下文经验条">
-            <span class="chip-mark" aria-hidden="true"></span>
-            <span><strong>CONTEXT XP</strong><small>在用上下文，一目了然</small></span>
-          </div>
+          <a class="preview-window" href="assets/preview-rich.png" target="_blank" rel="noopener noreferrer">
+            <div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span>放大封面 ↗</span></div>
+            <img class="preview-image" src="assets/preview-rich.png" width="2560" height="1440" alt="深板岩之夜像素矿洞封面，展示 PI-Desktop 侧栏、上下文经验条和四种会话状态">
+          </a>
+          <figcaption class="preview-caption">
+            <a href="assets/preview.png" target="_blank" rel="noopener noreferrer">查看完整界面截图 ↗</a>
+            <b>BUILD 1.0.3</b>
+          </figcaption>
         </figure>
       </section>
 
