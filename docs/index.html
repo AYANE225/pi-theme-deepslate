@@ -3,471 +3,1214 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111214">
-  <meta name="description" content="深板岩之夜 · Deepslate：为 PI-Desktop 打造的深色像素主题。">
-  <title>深板岩之夜 · Deepslate — PI-Desktop 主题</title>
+  <meta name="theme-color" content="#0e0f12">
+  <meta name="description" content="深板岩之夜 · Deepslate：为 PI-Desktop 打造的 100% 纯 CSS 深色像素主题，内置零 JS 上下文经验槽、语义化像素状态图标与 v1.0.4 清晰操作标签。">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="深板岩之夜 · Deepslate — PI-Desktop 原生像素主题">
+  <meta property="og:description" content="深板岩底色、矿物青微光与纯 CSS 实时上下文经验槽。仅需 ui.theme 权限，零 JS，零网络访问，MIT 开源免费。">
+  <meta property="og:url" content="https://ayane225.github.io/pi-theme-deepslate/">
+  <meta property="og:image" content="https://ayane225.github.io/pi-theme-deepslate/assets/preview-rich.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="深板岩之夜 · Deepslate — PI-Desktop 主题">
+  <meta name="twitter:description" content="AI 客户端的主题不该只是换几个色块。基于 PI-Desktop ui.theme 打造的一座安静数字矿洞。">
+  <meta name="twitter:image" content="https://ayane225.github.io/pi-theme-deepslate/assets/preview-rich.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%2318181b'/%3E%3Crect x='1' y='1' width='14' height='14' fill='none' stroke='%23515156' stroke-width='2'/%3E%3Crect x='6' y='2' width='4' height='4' fill='%2376e6e0'/%3E%3Crect x='2' y='6' width='4' height='4' fill='%2376e6e0'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23a4e777'/%3E%3Crect x='10' y='6' width='4' height='4' fill='%2352565a'/%3E%3Crect x='6' y='10' width='4' height='4' fill='%2376e6e0'/%3E%3C/svg%3E">
+  <title>深板岩之夜 · Deepslate — PI-Desktop 深色像素主题</title>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #111214;
+      --bg: #0e0f12;
       --surface: #18181b;
       --surface-2: #222226;
       --surface-3: #2c2c30;
+      --inset: #101013;
       --line: #515156;
-      --line-soft: #ffffff20;
-      --ink: #f2f2f2;
-      --muted: #b7b7bb;
-      --faint: #96969d;
+      --line-soft: rgba(255, 255, 255, 0.13);
+      --ink: #f3f3f5;
+      --muted: #c0c0c6;
+      --faint: #92929b;
       --green: #a4e777;
       --green-bright: #c4fa91;
       --teal: #76e6e0;
       --gold: #ffca77;
+      --purple: #c9a5ff;
       --red: #ff9389;
-      --mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-      --sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI", sans-serif;
-      --bevel: inset 2px 2px #a0a0a0, inset -2px -2px #252528, 0 0 0 2px #080809;
-      --shadow: 0 24px 70px #0008;
+      --mono: "Cascadia Mono", ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --sans: "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --bevel: inset 2px 2px #9f9fa4, inset -2px -2px #242428, 0 0 0 2px #070709;
+      --bevel-accent: inset 2px 2px #c8f5a6, inset -2px -2px #365226, 0 0 0 2px #070709;
+      --slot: inset 2px 2px #070709, inset -2px -2px #5d5d63;
+      --shadow: 0 24px 70px rgba(0, 0, 0, 0.56);
+      --mc-rock: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAUCAIAAACyFKxoAAABIElEQVR4nO2Wz26DMAyHE2P+JJRSVX2QnnbbA/a8S5+zKtqWCqiEpeASl21VD2Tq7wJ8MigonzH68HFUMUfv3979RZZlYlHTNCK31oq8bVuRd10ncgCQF6e1yG/uVZEHVORBa1cT5NzXoFPhSV1nnvf9uK1kBPGqqj1P05EjTrUknudG5Nyyvh95WVZiPdIhTCwcVOQBFXmQHKUNSpJBXpbQ76Kwnqdp/ie/L5dW9NuyPqTz+ecA4PgC3K2l+e1+waNXCFTkQf7d1TrxG7Td7ial897zucE5nxvGlKL39+o55/W0htccWEZA/Y9/ITd4Ro7yEKfeCPl6vRE5nyfGoOc0Q8L6jvUh9dJ8n7zmwJKCp9Pnwzefz99PXUwY92PFFbAY627PxNnnAAAAAElFTkSuQmCC);
+      --mc-stone: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAAAUCAIAAACyFKxoAAABFElEQVR4nO2WTU7EMAyFHeenPyHTDidgxQG4JWs2XA8hztCqiiiCDo4pTmckFiXSvFX7NX2u6hc56vHpGUqWeXt5pRuttbhoGAaRK6VEnvPJ8XEcRe69F3mMka4RChdC4TLznGIQ4zsATNNnQw+HnngIjnjTrNu6cEQjcv6P5hlE/6pqiGttz/orpYmb7zJrlcIRChdC4TJ13VKDuu64enzKmXEi53m1NuXS2ioV+Hr3N+c+bXvDfOS6ziXuXJ38ebb+W76nC3jxEUIoXKbvb1doO688f5zzeXLJeu/DWR9EJB5CJ66/zoG9hVC4zJLR7fNMbj/8zKshnttXuXmCrC6fS8sZadvnOgf2lrq7f9j7G/6kD3LA3xQNbZgtAAAAAElFTkSuQmCC);
+      --mc-empty: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAAICAIAAAC+v2ApAAAATElEQVR4nGPkEZVkGAUDB1gYGBgc3YIwJfbvWjcqzkD7cABFwKtnD7FGzqg4HcKBCavSUUA3MBoBAwxGI2CAwWgEDDBgHG2GMgwoAACorFlwIDHdfgAAAABJRU5ErkJggg==);
+      --mc-full: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAAAICAIAAAC+v2ApAAAATElEQVR4nGPkEZVkGAUDB1gYGBj2Pc3AlHCSnjEqzkD7cABFwOYzF7FGzqg4HcKBCavSUUA3MBoBAwxGI2CAwWgEDDBgHG2GMgwoAACrM1SS+9cMWgAAAABJRU5ErkJggg==);
+      --state-running: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAATklEQVR4nGNkQAP/zyT8ZyADMDHQGvw/k/Afn+v+o8lTzUVMg84gguA/WljgCjv6uYjYWBzGYcSIzyVEGWCygHFwJkgmahmEEUYDXh4BAHn2NrqMljJAAAAAAElFTkSuQmCC);
+      --state-permission: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAASklEQVR4nGNkIABubv7/H5u4ui8jIzKfiYHW4Obm//9xuQabPNVcxDToDGJEF8AXLkPLa0x0N0jdl5ERPTUPrIsIgdF0RBhQLYwA/6saSAA2n1EAAAAASUVORK5CYII=);
+      --state-completed: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAATElEQVR4nGNgGAWEACMDhWDG96b/IJqJYaBdNAPqEhgYOBfNQHNJBmcdI21dNANqI8wmQi6BAdq7CBfIQHMJ/WJtBoEwYaCViwYfAACz7RozrL+yvgAAAABJRU5ErkJggg==);
+      --state-failed: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASCAYAAABWzo5XAAAAQklEQVR4nGNgGGyAEV3gf2vrfxQF1dUYarCpY6Kbi9Bdhkuedi6CAVw243Ip7V1EbJiNxDD6P+jS0f+BzmsMgw4AAOGKKDZ40fscAAAAAElFTkSuQmCC);
+      --nav-new-task: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23272425%27 d=%27M1 2h9V1h3v2h1v12H1z%27/%3E%3Cpath fill=%27%23fbdfab%27 d=%27M3 3h9v10H3z%27/%3E%3Cpath fill=%27%23964931%27 d=%27M2 3h2v10H2zM2 13h10v1H2z%27/%3E%3Cpath fill=%27%237f5948%27 d=%27M5 5h5v1H5zM5 7h3v1H5z%27/%3E%3Cpath fill=%27%23146555%27 d=%27M10 8h4v2h2v4h-2v2h-4v-2H8v-4h2z%27/%3E%3Cpath fill=%27%239dffac%27 d=%27M11 9h2v2h2v2h-2v2h-2v-2H9v-2h2z%27/%3E%3C/svg%3E");
+      --nav-scheduled: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23362816%27 d=%27M5 0h6v1h2v2h2v2h1v6h-1v2h-2v2h-2v1H5v-1H3v-2H1v-2H0V5h1V3h2V1h2z%27/%3E%3Cpath fill=%27%23ffc851%27 d=%27M5 1h6v1h2v2h1v2h1v4h-1v2h-1v2h-2v1H5v-1H3v-2H2v-2H1V6h1V4h1V2h2z%27/%3E%3Cpath fill=%27%23253550%27 d=%27M5 3h6v2h2v6h-2v2H5v-2H3V5h2z%27/%3E%3Cpath fill=%27%23fffedc%27 d=%27M7 4h2v3h3v2H7zM3 3h2v1H3z%27/%3E%3C/svg%3E");
+      --nav-plugins: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23182c24%27 d=%27M1 4h4V2h1V1h3v1h1v2h3v3h2v1h1v3h-1v1h-2v3H8v-3H6v3H1v-5h3V8H1z%27/%3E%3Cpath fill=%27%2366c78d%27 d=%27M2 5h4V2h3v3h3v3h3v3h-3v3H9v-3H5v3H2v-3h3V7H2z%27/%3E%3Cpath fill=%27%23ceffae%27 d=%27M2 5h5V3h1v3H2zM2 11h1v2H2z%27/%3E%3Cpath fill=%27%23288961%27 d=%27M10 6h2v2h-1v5h-1zM12 10h3v1h-3z%27/%3E%3C/svg%3E");
+      --nav-settings: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27 shape-rendering=%27crispEdges%27%3E%3Cpath fill=%27%23b8bbbc%27 fill-rule=%27evenodd%27 d=%27M6 0h4v2h2V1h2v1h1v2h-1v2h2v4h-2v2h1v2h-1v1h-2v-1h-2v2H6v-2H4v1H2v-1H1v-2h1v-2H0V6h2V4H1V2h1V1h2v1h2zM6 5h4v1h1v4h-1v1H6v-1H5V6h1z%27/%3E%3Cpath fill=%27white%27 d=%27M6 0h4v1H6zM0 6h2v1H0zM3 4h1V3h2v1H4v2H3z%27/%3E%3C/svg%3E");
     }
+
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 92px; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
       margin: 0;
       color: var(--ink);
       background:
-        radial-gradient(ellipse at 76% 4%, #18302e30, transparent 38rem),
-        radial-gradient(ellipse at 16% 34%, #33433b16, transparent 40rem),
-        repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 32px),
-        repeating-linear-gradient(90deg, #ffffff04 0 1px, transparent 1px 32px),
+        radial-gradient(ellipse 680px 440px at 82% 2%, rgba(118, 230, 224, 0.11), transparent 72%),
+        radial-gradient(ellipse 620px 420px at 14% 28%, rgba(164, 231, 119, 0.07), transparent 72%),
+        repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 32px),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.02) 0 1px, transparent 1px 32px),
         var(--bg);
       font-family: var(--sans);
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     button, input { font: inherit; }
     button, a, input { -webkit-tap-highlight-color: transparent; }
     a:focus-visible, button:focus-visible, input:focus-visible {
       outline: 3px solid var(--teal);
-      outline-offset: 4px;
+      outline-offset: 3px;
     }
+
     .skip-link {
-      position: fixed; z-index: 20; top: 8px; left: 8px; transform: translateY(-150%);
-      padding: 8px 12px; color: #101112; background: var(--green-bright); font-weight: 800;
+      position: fixed; z-index: 50; top: 8px; left: 8px; transform: translateY(-160%);
+      padding: 8px 14px; color: #101112; background: var(--green-bright); font-weight: 800;
     }
     .skip-link:focus { transform: translateY(0); }
-    .shell { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
-    .site-header {
-      position: relative; z-index: 5;
-      display: flex; align-items: center; justify-content: space-between; gap: 24px;
-      width: min(1280px, calc(100% - 48px)); min-height: 76px; margin-inline: auto;
+
+    .shell { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+
+    /* Sticky Header */
+    .header-outer {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(14, 15, 18, 0.86);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line-soft);
+    }
+    .site-header {
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      width: min(1260px, calc(100% - 48px)); min-height: 70px; margin-inline: auto;
     }
     .brand { display: inline-flex; align-items: center; gap: 12px; min-width: max-content; }
     .brand-mark {
-      position: relative; display: grid; grid-template-columns: repeat(3, 6px); grid-template-rows: repeat(3, 6px); gap: 2px;
+      display: grid; grid-template-columns: repeat(3, 6px); grid-template-rows: repeat(3, 6px); gap: 2px;
       width: 30px; height: 30px; padding: 4px; background: #222226; box-shadow: var(--bevel);
-      transform: rotate(-3deg);
+      transform: rotate(-2deg);
     }
     .brand-mark i { display: block; background: #52565a; }
     .brand-mark i:nth-child(2), .brand-mark i:nth-child(4), .brand-mark i:nth-child(8) { background: var(--teal); }
     .brand-mark i:nth-child(5) { background: var(--green); }
     .brand-name { display: grid; line-height: 1.15; }
-    .brand-name strong { font-size: 14px; letter-spacing: .01em; }
-    .brand-name small { margin-top: 4px; color: var(--muted); font: 10px var(--mono); letter-spacing: .12em; }
-    .nav-links { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 3vw, 36px); }
-    .nav-links a { color: var(--muted); font-size: 13px; transition: color 140ms ease-out; }
+    .brand-name strong { font-size: 15px; font-weight: 800; letter-spacing: 0.01em; }
+    .brand-name small { margin-top: 3px; color: var(--teal); font: 10px var(--mono); letter-spacing: 0.13em; }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.5vw, 30px); }
+    .nav-links a { color: var(--muted); font-size: 13.5px; transition: color 140ms ease; }
     .nav-links a:hover { color: var(--green-bright); }
-    .header-link { min-width: max-content; color: var(--ink); font: 11px var(--mono); letter-spacing: .08em; }
-    .header-link span { color: var(--green); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .header-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 2px;
+      color: var(--ink); font: 11.5px var(--mono); letter-spacing: 0.06em;
+      transition: border-color 140ms ease, color 140ms ease, background-color 140ms ease;
+    }
+    .header-pill:hover { border-color: var(--green); color: var(--green-bright); background: rgba(164, 231, 119, 0.08); }
+    .header-pill span { color: var(--green); }
 
-    .hero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(40px, 7vw, 88px); padding-block: clamp(64px, 9vw, 116px) 94px; }
+    /* Hero */
+    .hero {
+      display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+      align-items: center; gap: clamp(36px, 5vw, 68px);
+      padding-block: clamp(56px, 7.5vw, 96px) 74px;
+    }
     .hero-copy { min-width: 0; }
-    .eyebrow, .micro-label { display: inline-flex; align-items: center; gap: 10px; color: var(--teal); font: 11px var(--mono); letter-spacing: .16em; text-transform: uppercase; }
-    .eyebrow::before { content: ""; width: 18px; height: 2px; background: var(--teal); box-shadow: 4px 3px 0 #76e6e055; }
-    h1 { margin: 22px 0 18px; font-size: clamp(42px, 6vw, 70px); line-height: 1.13; letter-spacing: -.06em; font-weight: 780; }
+    .eyebrow, .micro-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--teal); font: 700 11.5px var(--mono); letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 20px; height: 2px; background: var(--teal); box-shadow: 4px 3px 0 rgba(118, 230, 224, 0.35); }
+    h1 {
+      margin: 20px 0 18px; font-size: clamp(42px, 5.4vw, 66px);
+      line-height: 1.12; letter-spacing: -0.04em; font-weight: 850; color: #fff;
+    }
     h1 .title-main { display: block; }
-    h1 .title-sub { display: block; margin-top: 8px; color: var(--green); font: 500 clamp(24px, 3.2vw, 38px)/1.2 var(--mono); letter-spacing: -.055em; }
-    .hero-intro { max-width: 540px; margin: 0; color: #c5c5c8; font-size: 16px; line-height: 1.9; }
-    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 30px; }
+    h1 .title-sub {
+      display: block; margin-top: 8px; color: var(--green);
+      font: 600 clamp(22px, 2.8vw, 34px)/1.2 var(--mono); letter-spacing: -0.04em;
+    }
+    .hero-intro { max-width: 530px; margin: 0; color: #c7c7ce; font-size: 16px; line-height: 1.85; }
+    .hero-intro strong { color: #fff; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 11px; margin-top: 28px; }
     .button {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; padding: 0 18px;
-      border: 1px solid transparent; border-radius: 2px; font-size: 13px; font-weight: 750;
-      transition: transform 120ms ease-out, background-color 140ms ease-out, border-color 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      min-height: 46px; padding: 0 18px; border: 1px solid transparent; border-radius: 2px;
+      font-size: 13.5px; font-weight: 750; cursor: pointer;
+      transition: transform 120ms ease, background-color 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
     }
     .button:hover { transform: translateY(-2px); }
     .button:active { transform: translateY(1px); }
-    .button-primary { color: #14200f; background: var(--green); box-shadow: inset 0 -3px #608f43, 0 0 0 2px #080809; }
-    .button-primary:hover { background: var(--green-bright); box-shadow: inset 0 -3px #6e9e4d, 0 0 0 2px #080809, 0 0 0 4px #a4e77730; }
-    .button-quiet { color: var(--ink); background: #ffffff08; border-color: #ffffff30; }
-    .button-quiet:hover { border-color: #a4e77790; background: #a4e7770b; }
+    .button-primary {
+      color: #13200e; background: var(--green);
+      box-shadow: inset 0 -3px #608f43, 0 0 0 2px #080809;
+    }
+    .button-primary:hover {
+      background: var(--green-bright);
+      box-shadow: inset 0 -3px #6e9e4d, 0 0 0 2px #080809, 0 0 0 4px rgba(164, 231, 119, 0.22);
+    }
+    .button-teal {
+      color: #0b2022; background: var(--teal);
+      box-shadow: inset 0 -3px #419490, 0 0 0 2px #080809;
+    }
+    .button-teal:hover { background: #9ef3ee; }
+    .button-quiet { color: var(--ink); background: rgba(255, 255, 255, 0.05); border-color: rgba(255, 255, 255, 0.24); }
+    .button-quiet:hover { border-color: rgba(164, 231, 119, 0.65); background: rgba(164, 231, 119, 0.08); }
     .button svg { width: 15px; height: 15px; flex: none; }
-    .hero-note { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 26px; color: var(--faint); font: 11px var(--mono); }
+    .hero-note { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 24px; color: var(--faint); font: 12px var(--mono); }
     .hero-note span { display: inline-flex; align-items: center; gap: 7px; }
-    .hero-note span::before { content: ""; width: 5px; height: 5px; background: var(--green); box-shadow: 2px 2px 0 #000; }
+    .hero-note span::before { content: ""; width: 6px; height: 6px; background: var(--green); box-shadow: 2px 2px 0 #000; }
 
-    .preview-wrap { position: relative; min-width: 0; margin: 0; padding: 13px; background: linear-gradient(135deg, #393a3d, #171719 32%, #28282c 80%); box-shadow: var(--bevel), var(--shadow); }
-    .preview-wrap::before, .preview-wrap::after { position: absolute; z-index: 2; content: ""; width: 18px; height: 18px; pointer-events: none; }
-    .preview-wrap::before { top: -5px; left: 24px; border-top: 2px solid var(--green); border-left: 2px solid var(--green); }
-    .preview-wrap::after { right: 24px; bottom: -5px; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); }
-    .preview-window { display: block; cursor: zoom-in; border: 1px solid #000; background: #09090a; box-shadow: inset 0 0 0 1px #ffffff10; }
-    .window-bar { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border-bottom: 1px solid #000; background: #222226; color: #a5a5aa; font: 10px var(--mono); }
-    .window-dot { width: 7px; height: 7px; background: #66666a; }
-    .window-dot:first-child { background: var(--green); }
-    .window-bar span:last-child { margin-left: auto; }
-    .preview-image { display: block; width: 100%; height: auto; background: #101012; }
-    .preview-caption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-top: 1px solid #ffffff16; background: #171719; color: var(--muted); font-size: 11px; }
-    .preview-caption b { color: var(--green); font: 10px var(--mono); letter-spacing: .06em; }
-    .preview-caption a { color: var(--teal); font-size: 12px; }
-    .preview-caption a:hover, .preview-window:hover .window-bar { color: var(--green-bright); }
+    /* Hero Stone Preview Frame */
+    .preview-wrap {
+      position: relative; min-width: 0; margin: 0; padding: 12px;
+      background: linear-gradient(145deg, #323238, #19191d 42%, #242429);
+      box-shadow: var(--bevel), var(--shadow);
+    }
+    .preview-wrap::before, .preview-wrap::after {
+      position: absolute; z-index: 2; content: ""; width: 20px; height: 20px; pointer-events: none;
+    }
+    .preview-wrap::before { top: -5px; left: 22px; border-top: 2px solid var(--green); border-left: 2px solid var(--green); }
+    .preview-wrap::after { right: 22px; bottom: -5px; border-right: 2px solid var(--teal); border-bottom: 2px solid var(--teal); }
+    .window-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      min-height: 40px; padding: 5px 12px; border-bottom: 2px solid #060608;
+      background: linear-gradient(rgba(18, 18, 20, 0.72), rgba(18, 18, 20, 0.72)), var(--mc-rock) 0 0 / 48px;
+      image-rendering: pixelated; color: #b7b7bd; font: 11px var(--mono);
+    }
+    .win-left { display: flex; align-items: center; gap: 7px; }
+    .window-dot { width: 8px; height: 8px; display: block; background: #606066; }
+    .window-dot:nth-child(1) { background: var(--green); }
+    .window-dot:nth-child(2) { background: var(--teal); }
+    .window-dot:nth-child(3) { background: var(--gold); }
+    .preview-tabs { display: inline-flex; gap: 4px; background: #0c0c0f; padding: 3px; box-shadow: var(--slot); }
+    .preview-tab {
+      padding: 4px 10px; border: 0; background: transparent; color: var(--muted);
+      font: 600 11px var(--mono); cursor: pointer; transition: background-color 120ms ease, color 120ms ease;
+    }
+    .preview-tab:hover { color: #fff; }
+    .preview-tab[aria-selected="true"] {
+      color: #13200e; background: var(--green); font-weight: 800;
+    }
+    .preview-stage {
+      position: relative; display: block; width: 100%; padding: 0; border: 1px solid #000;
+      background: #0b0b0e; cursor: zoom-in; overflow: hidden;
+    }
+    .preview-image {
+      display: block; width: 100%; aspect-ratio: 16 / 9;
+      object-fit: contain; background: #0b0b0e;
+      transition: transform 220ms ease;
+    }
+    .preview-stage:hover .preview-image { transform: scale(1.012); }
+    .preview-zoom-hint {
+      position: absolute; right: 12px; bottom: 12px;
+      padding: 5px 10px; background: rgba(12, 12, 15, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--teal); font: 11px var(--mono); pointer-events: none;
+    }
+    .preview-caption {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 11px 14px; border-top: 1px solid rgba(255, 255, 255, 0.1);
+      background: #141417; font-size: 12px; color: var(--muted);
+    }
+    .hero-xp-mini { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 280px; }
+    .hero-xp-mini span { font: 700 11px var(--mono); color: var(--green-bright); white-space: nowrap; }
+    .preview-caption-links { display: flex; align-items: center; gap: 12px; font: 11.5px var(--mono); }
+    .preview-caption-links b { color: var(--gold); letter-spacing: 0.06em; }
+    .preview-caption-links a { color: var(--teal); }
+    .preview-caption-links a:hover { color: var(--green-bright); text-decoration: underline; }
 
-    .fact-rail { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-block: 1px solid var(--line-soft); background: #ffffff03; }
-    .fact { min-width: 0; padding: 21px 24px; border-right: 1px solid var(--line-soft); }
+    /* Authentic Pixel XP Bar (from deepslate.css) */
+    .xp-pixel-bar {
+      position: relative; width: 100%; height: 18px; image-rendering: pixelated;
+    }
+    .xp-pixel-bar.sm { height: 12px; }
+    .xp-pixel-bar::before, .xp-pixel-bar::after {
+      content: ""; position: absolute; inset: 0;
+      background-size: 100% 100%; background-repeat: no-repeat; image-rendering: pixelated;
+    }
+    .xp-pixel-bar::before { background-image: var(--mc-empty); }
+    .xp-pixel-bar::after {
+      background-image: linear-gradient(#172d15bb 0 20%, #9dda61c9 20% 40%, #b6eb79c9 40% 60%, #89c449c9 60% 80%, #12270fbb 80%), var(--mc-full);
+      clip-path: inset(0 var(--crop, 32%) 0 0);
+      transition: clip-path 160ms cubic-bezier(0.2, 0.75, 0.25, 1);
+    }
+    .xp-pixel-bar[data-hidden="true"] { display: none; }
+
+    /* Fact Rail */
+    .fact-rail {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-block: 1px solid var(--line-soft); background: rgba(255, 255, 255, 0.025);
+    }
+    .fact { min-width: 0; padding: 20px 22px; border-right: 1px solid var(--line-soft); }
     .fact:last-child { border-right: 0; }
-    .fact-label { display: block; color: var(--faint); font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
-    .fact-value { display: block; margin-top: 5px; color: var(--ink); font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .fact-label { display: block; color: var(--faint); font: 10.5px var(--mono); letter-spacing: 0.12em; text-transform: uppercase; }
+    .fact-value { display: block; margin-top: 6px; color: var(--ink); font-size: 14.5px; font-weight: 700; overflow-wrap: anywhere; }
+    .fact-value.green { color: var(--green-bright); }
+    .fact-value.teal { color: var(--teal); }
 
-    .section { padding-block: clamp(76px, 10vw, 120px); }
-    .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 32px; margin-bottom: 34px; }
-    .section-heading > div { max-width: 680px; }
-    .section-heading h2 { margin: 10px 0 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.22; letter-spacing: -.045em; }
-    .section-heading p { max-width: 390px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-    .micro-label { color: var(--gold); font-size: 10px; letter-spacing: .13em; }
-    .experience-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(250px, .9fr); gap: 16px; align-items: stretch; }
-    .panel { min-width: 0; border: 1px solid #626267; background: linear-gradient(145deg, #252529, #1a1a1d 68%); box-shadow: inset 0 0 0 2px #080809, inset 0 2px #ffffff18; }
-    .panel-head { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 15px 18px; border-bottom: 1px solid #ffffff18; background: #ffffff04; }
-    .panel-head strong { font-size: 13px; }
-    .panel-head code { color: var(--teal); font: 10px var(--mono); }
-    .xp-content { padding: clamp(20px, 3vw, 32px); }
+    /* Sections */
+    .section { padding-block: clamp(68px, 8.5vw, 108px); }
+    .section + .section { padding-top: 0; }
+    .section-heading {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 28px; margin-bottom: 30px;
+    }
+    .section-heading > div { max-width: 720px; }
+    .section-heading h2 {
+      margin: 10px 0 0; font-size: clamp(28px, 3.6vw, 40px);
+      line-height: 1.22; letter-spacing: -0.03em; color: #fff;
+    }
+    .section-heading h2 .accent { color: var(--green); }
+    .section-heading p { max-width: 420px; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.75; }
+    .micro-label { color: var(--gold); font-size: 11px; letter-spacing: 0.14em; }
+
+    /* Panels */
+    .panel {
+      min-width: 0;
+      background: linear-gradient(155deg, #232328, #17171b 70%);
+      box-shadow: var(--bevel);
+      display: flex; flex-direction: column;
+    }
+    .panel-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 14px 20px; border-bottom: 2px solid #070709;
+      background: linear-gradient(rgba(18, 18, 20, 0.74), rgba(18, 18, 20, 0.74)), var(--mc-rock) 0 0 / 48px;
+      image-rendering: pixelated;
+    }
+    .panel-head strong { font-size: 14.5px; color: #fff; }
+    .panel-head code { color: var(--teal); font: 11px var(--mono); letter-spacing: 0.08em; }
+
+    /* Section 01: Interactive Experience */
+    .experience-grid {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+      gap: 20px; align-items: stretch;
+    }
+    .xp-content { padding: clamp(20px, 2.8vw, 28px); display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .xp-stage-box { padding: 16px 18px; background: #111115; box-shadow: var(--slot); }
     .xp-label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 12px; }
-    .xp-label-row span:first-child { color: var(--muted); font-size: 13px; }
-    .xp-value { color: var(--green-bright); font: 13px var(--mono); }
-    .xp-track { height: 18px; padding: 3px; border: 2px solid #09090a; background: #101012; box-shadow: inset 0 1px 3px #000; }
-    .xp-fill { width: 68%; height: 100%; background: repeating-linear-gradient(180deg, #b5f67a 0 2px, #8cc956 2px 5px, #6b9d42 5px 8px); box-shadow: inset 0 1px #e1ffb2; transition: width 180ms cubic-bezier(.2,.75,.25,1); }
-    .xp-ticks { display: flex; justify-content: space-between; margin-top: 8px; color: #88888f; font: 9px var(--mono); }
-    .range-label { display: block; margin-top: 27px; margin-bottom: 7px; color: #d6d6d9; font-size: 12px; font-weight: 650; }
+    .xp-label-row span:first-child { color: var(--muted); font-size: 13.5px; }
+    .xp-value { color: var(--green-bright); font: 700 14px var(--mono); }
+    .xp-value.warn { color: var(--gold); }
+    .xp-value.empty { color: var(--faint); }
+    .xp-hidden-msg {
+      display: none; padding: 7px 12px; border: 1px dashed rgba(255, 255, 255, 0.18);
+      color: var(--faint); font: 12px var(--mono); text-align: center;
+    }
+    .xp-hidden-msg[data-visible="true"] { display: block; }
+    .xp-ticks { display: flex; justify-content: space-between; margin-top: 8px; color: #888890; font: 10px var(--mono); }
+    .xp-presets { display: flex; flex-wrap: wrap; gap: 8px; }
+    .preset-btn {
+      padding: 6px 11px; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 2px;
+      background: #1c1c21; color: var(--muted); font: 12px var(--mono); cursor: pointer;
+      transition: border-color 120ms ease, color 120ms ease, background-color 120ms ease;
+    }
+    .preset-btn:hover { color: #fff; border-color: rgba(164, 231, 119, 0.5); }
+    .preset-btn[aria-pressed="true"] {
+      color: #13200e; background: var(--green); border-color: var(--green); font-weight: 700;
+    }
+    .range-label { display: block; margin-bottom: 6px; color: #d6d6dc; font-size: 13px; font-weight: 650; }
     .xp-range { display: block; width: 100%; height: 22px; margin: 0; accent-color: var(--green); cursor: pointer; }
-    .xp-range:focus-visible { outline-offset: 5px; }
-    .xp-foot { display: flex; align-items: flex-start; gap: 9px; margin: 15px 0 0; color: var(--faint); font-size: 11px; line-height: 1.65; }
-    .xp-foot::before { content: "i"; display: inline-grid; place-items: center; flex: 0 0 15px; height: 15px; margin-top: 2px; border: 1px solid #6b6b70; color: var(--teal); font: 10px var(--mono); }
-    .state-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 17px; }
-    .state-item { display: flex; align-items: center; gap: 10px; min-height: 63px; padding: 10px; border: 1px solid #ffffff16; background: #09090a36; }
-    .state-pixel { flex: none; width: 12px; height: 12px; background: var(--green); box-shadow: 3px 3px 0 #080809; }
-    .state-item:nth-child(2) .state-pixel { background: var(--gold); }
-    .state-item:nth-child(3) .state-pixel { background: var(--teal); }
-    .state-item:nth-child(4) .state-pixel { background: var(--red); }
-    .state-item strong { display: block; font-size: 12px; }
-    .state-item small { display: block; margin-top: 2px; color: var(--faint); font-size: 10px; }
+    .code-snippet {
+      padding: 12px 14px; background: #0b0c0f; border: 1px solid rgba(164, 231, 119, 0.22);
+      font: 12px/1.65 var(--mono); color: #c7d5cb; overflow-x: auto;
+    }
+    .code-snippet .k { color: var(--teal); }
+    .code-snippet .v { color: var(--green-bright); }
+    .code-snippet .c { color: #788089; }
+    .xp-foot { display: flex; align-items: flex-start; gap: 9px; margin: 0; color: var(--faint); font-size: 12.5px; line-height: 1.65; }
+    .xp-foot::before {
+      content: "i"; display: inline-grid; place-items: center; flex: 0 0 16px; height: 16px; margin-top: 2px;
+      border: 1px solid #6b6b72; color: var(--teal); font: 10.5px var(--mono);
+    }
 
-    .details-section { padding-top: 0; }
-    .feature-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--line); background: #161618; }
-    .feature { min-width: 0; padding: 22px 20px 24px; border-right: 1px solid var(--line-soft); }
+    /* State & Nav Icons Panel */
+    .icons-body { padding: 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; justify-content: space-between; }
+    .state-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .state-item {
+      display: flex; align-items: center; gap: 14px; padding: 14px;
+      background: #121216; box-shadow: var(--slot);
+    }
+    .pixel-icon-box {
+      width: 44px; height: 44px; flex: none; display: grid; place-items: center;
+      background: #232329; box-shadow: var(--bevel);
+    }
+    .pixel-icon {
+      width: 28px; height: 28px; background-position: center; background-size: contain;
+      background-repeat: no-repeat; image-rendering: pixelated;
+    }
+    .state-item strong { display: block; font-size: 14px; color: #fff; }
+    .state-item small { display: block; margin-top: 2px; color: var(--faint); font-size: 12px; }
+    .nav-strip-title {
+      font: 700 11px var(--mono); letter-spacing: 0.12em; color: var(--faint);
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .nav-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .nav-tile {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      background: #121216; box-shadow: var(--slot); font-size: 13px; color: #e4e4ea;
+    }
+    .nav-tile i {
+      width: 24px; height: 24px; flex: none; background-position: center; background-size: contain;
+      background-repeat: no-repeat; image-rendering: pixelated;
+    }
+
+    /* v1.0.4 Action Clarity Live Playground */
+    .v104-panel { margin-top: 20px; }
+    .v104-body {
+      padding: 22px 24px; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px; align-items: center;
+    }
+    .v104-demo-group { display: flex; flex-direction: column; gap: 14px; }
+    .v104-row-label { font: 700 11px var(--mono); color: var(--faint); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+    .action-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ds-action-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      min-height: 32px; padding: 5px 10px; border: 0; border-radius: 0;
+      color: #e8e9ee; background: #242428; box-shadow: var(--slot);
+      font-size: 13px; line-height: 1.3; cursor: pointer;
+    }
+    .ds-action-btn svg { width: 13px; height: 13px; flex: none; }
+    .ds-action-btn:hover { color: #fff; background: #38383d; outline: 1px solid var(--green); outline-offset: -1px; }
+    .ds-action-btn:active { box-shadow: inset 2px 2px #111, inset -1px -1px #777; }
+    .ds-action-btn.danger { color: #ffb5ad; background: #301d23; box-shadow: inset 2px 0 #e97770, var(--slot); }
+    .ds-action-btn.danger:hover { color: #fff; background: #742d2c; outline: 1px solid #ffb5ad; outline-offset: -1px; }
+    .ds-action-btn.copied { color: #b5f799; background: #20391f; box-shadow: inset 0 0 0 1px #7dc369; }
+    .ds-action-btn.send-now { color: #c4fa91; background: #1e2d1d; }
+    .ds-action-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .v104-desc { padding: 16px 18px; background: #121216; border-left: 3px solid var(--purple); font-size: 13.5px; color: var(--muted); line-height: 1.75; }
+    .v104-desc strong { color: #fff; display: block; margin-bottom: 6px; font-size: 14.5px; }
+    .v104-feedback { min-height: 20px; margin: 4px 0 0; font: 12px var(--mono); color: var(--green-bright); }
+
+    /* Section 02: Architecture Comparison */
+    .cmp-cols { display: grid; grid-template-columns: 1fr 1.12fr; gap: 22px; align-items: stretch; }
+    .cmp-card { display: flex; flex-direction: column; padding: 24px 26px; }
+    .cmp-left {
+      background: linear-gradient(160deg, #1b1b20, #131317);
+      border: 1px solid rgba(255, 255, 255, 0.12); box-shadow: inset 0 0 0 1px #060608;
+    }
+    .cmp-right {
+      background: linear-gradient(155deg, #1f2520, #16181a 56%, #151c1d);
+      box-shadow: var(--bevel-accent), 0 18px 46px rgba(0, 0, 0, 0.42);
+    }
+    .cmp-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 14px; border-bottom: 1px solid var(--line-soft); margin-bottom: 18px;
+    }
+    .cmp-top h3 { margin: 0; font-size: 20px; font-weight: 800; }
+    .cmp-badge { padding: 4px 10px; font: 700 11px var(--mono); letter-spacing: 0.1em; white-space: nowrap; }
+    .cmp-badge.closed { background: rgba(255, 147, 137, 0.12); border: 1px solid rgba(255, 147, 137, 0.35); color: var(--red); }
+    .cmp-badge.open { background: rgba(164, 231, 119, 0.16); border: 1px solid rgba(164, 231, 119, 0.55); color: var(--green-bright); }
+    .token-box {
+      padding: 14px 16px; background: #0d0d10; box-shadow: var(--slot);
+      font: 12px/1.6 var(--mono); color: #91919c; margin-bottom: 18px;
+    }
+    .token-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .mini-swatch {
+      display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px;
+      background: #18181c; border: 1px solid rgba(255, 255, 255, 0.1); font-size: 11px; color: #aaaab4;
+    }
+    .mini-swatch i { width: 10px; height: 10px; display: inline-block; border: 1px solid #000; }
+    .plugin-box {
+      padding: 14px 16px; background: #0d1210; box-shadow: var(--slot);
+      font: 12px/1.6 var(--mono); color: #cde8c7; margin-bottom: 18px;
+      display: grid; grid-template-columns: 1fr 188px; gap: 14px; align-items: center;
+    }
+    .stone-demo {
+      display: flex; flex-direction: column; gap: 9px; padding: 10px;
+      background: linear-gradient(rgba(20, 20, 22, 0.55), rgba(20, 20, 22, 0.55)), var(--mc-rock) 0 0 / 48px;
+      box-shadow: var(--bevel); image-rendering: pixelated;
+    }
+    .stone-demo-btn {
+      padding: 6px 10px; border: 0;
+      background: var(--mc-stone) center/128px 40px repeat #555;
+      box-shadow: inset 0 0 0 2px #000, inset 3px 3px #b4b4b4, inset -3px -3px #353535;
+      color: #fff; font: 700 12px var(--sans); text-align: center; text-shadow: 2px 2px 0 #1b1b1b;
+      cursor: pointer;
+    }
+    .stone-demo-btn:hover { filter: brightness(1.1); }
+    .stone-demo-btn:active { box-shadow: inset 0 0 0 2px #000, inset 3px 3px #353535, inset -3px -3px #8a8a8a; }
+    .cmp-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 11px; flex: 1; }
+    .cmp-list li { display: grid; grid-template-columns: 24px 1fr; gap: 11px; align-items: start; font-size: 14px; line-height: 1.58; }
+    .cmp-ico { width: 22px; height: 22px; display: grid; place-items: center; font: 800 13px var(--mono); margin-top: 2px; }
+    .cmp-ico.no { background: rgba(255, 147, 137, 0.14); border: 1px solid rgba(255, 147, 137, 0.4); color: var(--red); }
+    .cmp-ico.yes { background: rgba(164, 231, 119, 0.18); border: 1px solid rgba(164, 231, 119, 0.55); color: var(--green-bright); }
+    .cmp-list strong { color: #fff; }
+    .cmp-list span { color: var(--muted); }
+    .cmp-list code { font-family: var(--mono); color: var(--teal); font-size: 12.5px; }
+
+    /* Section 03: Palette & Design Pillars */
+    .palette-bar {
+      display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px;
+      padding: 14px; margin-bottom: 20px; background: #141418; box-shadow: var(--slot);
+    }
+    .pal-btn {
+      display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+      padding: 10px; border: 1px solid rgba(255, 255, 255, 0.1); background: #1b1b20;
+      color: var(--ink); cursor: pointer; text-align: left;
+      transition: border-color 120ms ease, transform 120ms ease;
+    }
+    .pal-btn:hover { border-color: var(--teal); transform: translateY(-2px); }
+    .pal-chip { width: 100%; height: 34px; border: 1px solid #000; box-shadow: inset 1px 1px rgba(255, 255, 255, 0.22); }
+    .pal-meta strong { display: block; font-size: 13px; color: #fff; }
+    .pal-meta span { display: block; font: 11.5px var(--mono); color: var(--muted); margin-top: 2px; }
+    .palette-toast { min-height: 20px; margin: -10px 0 18px; font: 12px var(--mono); color: var(--green-bright); }
+
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+      border: 1px solid var(--line); background: #16161a;
+    }
+    .feature { min-width: 0; padding: 24px 22px; border-right: 1px solid var(--line-soft); display: flex; flex-direction: column; }
     .feature:last-child { border-right: 0; }
-    .feature-index { display: block; color: var(--teal); font: 10px var(--mono); }
-    .feature h3 { margin: 21px 0 8px; font-size: 15px; }
-    .feature p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
-    .feature-mark { display: flex; align-items: end; gap: 3px; height: 22px; margin-top: 24px; }
-    .feature-mark i { display: block; width: 7px; height: 7px; background: #4c4c50; }
+    .feature-index { display: block; color: var(--teal); font: 700 11px var(--mono); letter-spacing: 0.08em; }
+    .feature h3 { margin: 16px 0 9px; font-size: 16.5px; color: #fff; }
+    .feature p { margin: 0; color: var(--muted); font-size: 13.5px; line-height: 1.78; flex: 1; }
+    .feature-mark { display: flex; align-items: end; gap: 4px; height: 22px; margin-top: 22px; }
+    .feature-mark i { display: block; width: 7px; height: 7px; background: #4c4c52; }
     .feature:nth-child(1) .feature-mark i:nth-child(-n+3) { height: 18px; background: var(--green); }
     .feature:nth-child(2) .feature-mark i:nth-child(2n) { height: 14px; background: var(--teal); }
-    .feature:nth-child(3) .feature-mark i:nth-child(odd) { height: 10px; background: #8f8f94; }
+    .feature:nth-child(3) .feature-mark i:nth-child(odd) { height: 11px; background: #94949c; }
     .feature:nth-child(4) .feature-mark i:nth-child(1), .feature:nth-child(4) .feature-mark i:nth-child(4) { height: 18px; background: var(--gold); }
 
-    .install-section { padding-top: 0; }
-    .install-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(270px, .95fr); gap: 16px; }
-    .install-card { min-width: 0; padding: clamp(22px, 4vw, 34px); border: 1px solid #606065; background: linear-gradient(135deg, #242428, #19191c 80%); box-shadow: inset 0 0 0 2px #080809; }
-    .install-card h2 { margin: 9px 0 18px; font-size: clamp(24px, 3.3vw, 34px); line-height: 1.25; letter-spacing: -.04em; }
-    .install-card > p { max-width: 560px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.85; }
-    .install-steps { display: grid; gap: 0; margin: 26px 0 0; padding: 0; list-style: none; counter-reset: install; }
-    .install-steps li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 13px 0; border-top: 1px solid #ffffff17; counter-increment: install; }
-    .install-steps li::before { content: "0" counter(install); color: var(--green); font: 10px var(--mono); padding-top: 3px; }
-    .install-steps strong { display: block; font-size: 12px; }
-    .install-steps span { display: block; margin-top: 3px; color: var(--muted); font-size: 11px; line-height: 1.7; }
-    .release-link { margin-top: 23px; }
-    .fact-card { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
-    .fact-card h3 { margin: 9px 0 18px; font-size: 21px; }
+    /* Section 04: Install & Specs */
+    .install-layout { display: grid; grid-template-columns: minmax(0, 1.06fr) minmax(290px, 0.94fr); gap: 20px; }
+    .install-card {
+      min-width: 0; padding: clamp(24px, 3.6vw, 34px);
+      background: linear-gradient(145deg, #242429, #18181c 78%);
+      box-shadow: var(--bevel);
+    }
+    .install-card h2 { margin: 10px 0 14px; font-size: clamp(24px, 3vw, 32px); line-height: 1.25; letter-spacing: -0.03em; color: #fff; }
+    .install-card > p { max-width: 560px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .install-card code { font-family: var(--mono); color: var(--teal); font-size: 13px; }
+    .install-steps { display: grid; gap: 0; margin: 22px 0 0; padding: 0; list-style: none; counter-reset: install; }
+    .install-steps li {
+      display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px;
+      padding: 14px 0; border-top: 1px solid rgba(255, 255, 255, 0.11); counter-increment: install;
+    }
+    .install-steps li::before { content: "0" counter(install); color: var(--green); font: 700 12px var(--mono); padding-top: 2px; }
+    .install-steps strong { display: block; font-size: 14.5px; color: #fff; }
+    .install-steps span { display: block; margin-top: 3px; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .install-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    .changelog-box { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line-soft); }
+    .changelog-list { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+    .changelog-list li { display: grid; grid-template-columns: 64px 1fr; gap: 10px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+    .changelog-list b { font: 700 12px var(--mono); color: var(--green-bright); }
+
+    .fact-card { display: flex; flex-direction: column; justify-content: space-between; gap: 22px; }
+    .fact-card h3 { margin: 10px 0 16px; font-size: 22px; color: #fff; }
     .spec-list { display: grid; gap: 0; margin: 0; }
-    .spec-row { display: grid; grid-template-columns: minmax(100px, .65fr) minmax(0, 1fr); gap: 12px; padding: 11px 0; border-top: 1px solid #ffffff17; }
-    .spec-row dt { color: var(--faint); font-size: 11px; }
-    .spec-row dd { min-width: 0; margin: 0; color: var(--ink); font: 11px/1.7 var(--mono); overflow-wrap: anywhere; }
+    .spec-row {
+      display: grid; grid-template-columns: minmax(104px, 0.52fr) minmax(0, 1fr); gap: 12px;
+      padding: 11px 0; border-top: 1px solid rgba(255, 255, 255, 0.11); align-items: center;
+    }
+    .spec-row dt { color: var(--faint); font-size: 13px; }
+    .spec-row dd { min-width: 0; margin: 0; color: var(--ink); font: 12.5px/1.6 var(--mono); overflow-wrap: anywhere; }
     .id-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .copy-button { flex: none; padding: 5px 8px; border: 1px solid #ffffff38; border-radius: 2px; color: var(--teal); background: #ffffff08; font: 10px var(--mono); cursor: pointer; transition: border-color 130ms ease-out, background-color 130ms ease-out, color 130ms ease-out; }
-    .copy-button:hover { border-color: var(--teal); background: #76e6e012; }
-    .copy-button:disabled { cursor: wait; opacity: .65; }
-    .copy-feedback { min-height: 20px; margin: 8px 0 0; color: var(--green); font-size: 11px; }
+    .copy-button {
+      flex: none; padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 2px;
+      color: var(--teal); background: rgba(255, 255, 255, 0.05); font: 11px var(--mono); cursor: pointer;
+      transition: border-color 130ms ease, background-color 130ms ease, color 130ms ease;
+    }
+    .copy-button:hover { border-color: var(--teal); background: rgba(118, 230, 224, 0.1); }
+    .copy-button:disabled { cursor: wait; opacity: 0.65; }
+    .copy-feedback { min-height: 20px; margin: 8px 0 0; color: var(--green-bright); font-size: 12.5px; }
     .copy-feedback[data-state="error"] { color: var(--red); }
-    .note-card { padding: 15px 16px; border-left: 2px solid var(--gold); background: #ffca770c; color: #d2c4a8; font-size: 11px; line-height: 1.75; }
+    .note-card {
+      padding: 15px 16px; border-left: 3px solid var(--gold);
+      background: rgba(255, 202, 119, 0.06); color: #d6c8ad; font-size: 12.5px; line-height: 1.75;
+    }
     .note-card strong { color: var(--gold); }
 
-    .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 25px 32px; border-top: 1px solid var(--line-soft); color: var(--faint); font-size: 11px; }
+    /* Footer */
+    .site-footer {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+      padding-block: 26px 38px; border-top: 1px solid var(--line-soft); color: var(--faint); font-size: 12.5px;
+    }
     .site-footer p { margin: 0; }
-    .site-footer a { color: var(--muted); text-decoration: underline; text-decoration-color: #77777b; text-underline-offset: 3px; }
+    .site-footer a { color: var(--muted); text-decoration: underline; text-decoration-color: #6d6d74; text-underline-offset: 3px; }
     .site-footer a:hover { color: var(--green-bright); }
     .footer-links { display: flex; flex-wrap: wrap; gap: 16px; }
-    .reveal { animation: reveal-in 540ms cubic-bezier(.18,.8,.28,1.08) both; }
+
+    /* Lightbox Dialog */
+    dialog.lightbox {
+      width: min(1440px, calc(100vw - 32px)); max-width: none; max-height: calc(100vh - 32px);
+      padding: 12px; border: 0; background: linear-gradient(145deg, #2d2d33, #17171b);
+      box-shadow: var(--bevel), 0 32px 96px rgba(0, 0, 0, 0.85); color: var(--ink);
+    }
+    dialog.lightbox::backdrop { background: rgba(6, 7, 9, 0.84); backdrop-filter: blur(6px); }
+    .lb-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 8px 12px; background: #141418; border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      font: 12px var(--mono); color: var(--muted);
+    }
+    .lb-actions { display: flex; align-items: center; gap: 10px; }
+    .lb-btn {
+      padding: 5px 10px; border: 1px solid rgba(255, 255, 255, 0.22); background: #222228;
+      color: var(--ink); font: 11.5px var(--mono); cursor: pointer;
+    }
+    .lb-btn:hover { border-color: var(--green); color: var(--green-bright); }
+    .lb-img { display: block; width: 100%; max-height: calc(100vh - 120px); object-fit: contain; background: #0a0a0d; }
+
+    /* Motion */
+    .reveal { animation: reveal-in 520ms cubic-bezier(0.18, 0.8, 0.28, 1.06) both; }
     .reveal-delay-1 { animation-delay: 80ms; }
-    .reveal-delay-2 { animation-delay: 150ms; }
     @keyframes reveal-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    @media (max-width: 900px) {
-      .hero { gap: 38px; }
-      .fact { padding-inline: 17px; }
-      .feature { padding-inline: 16px; }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .hero { grid-template-columns: 1fr; gap: 38px; padding-block: 48px 56px; }
+      .experience-grid, .cmp-cols, .install-layout, .v104-body { grid-template-columns: 1fr; }
+      .palette-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
       .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .feature:nth-child(2) { border-right: 0; }
       .feature:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
+      .plugin-box { grid-template-columns: 1fr; }
     }
-    @media (max-width: 720px) {
-      .site-header { flex-wrap: wrap; justify-content: space-between; gap: 0 16px; padding-block: 15px; }
-      .nav-links { order: 3; flex: 1 0 100%; justify-content: flex-start; gap: clamp(18px, 7vw, 38px); padding-top: 13px; }
-      .header-link { margin-left: auto; }
-      .hero { grid-template-columns: minmax(0, 1fr); gap: 42px; padding-top: 62px; }
-      .hero-copy { max-width: 650px; }
-      .preview-wrap { width: min(100%, 650px); margin-inline: auto; }
+    @media (max-width: 760px) {
+      .site-header { flex-wrap: wrap; padding-block: 12px; gap: 10px 14px; }
+      .nav-links { order: 3; flex: 1 0 100%; justify-content: space-between; gap: 10px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,0.08); }
+      .nav-links a { font-size: 12.5px; }
       .fact-rail { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .fact:nth-child(2) { border-right: 0; }
       .fact:nth-child(-n+2) { border-bottom: 1px solid var(--line-soft); }
-      .section-heading { align-items: flex-start; flex-direction: column; gap: 14px; }
-      .section-heading p { max-width: 580px; }
-      .experience-grid, .install-layout { grid-template-columns: minmax(0, 1fr); }
-      .fact-card { gap: 24px; }
+      .section-heading { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .state-list { grid-template-columns: 1fr; }
     }
-    @media (max-width: 480px) {
-      .shell, .site-header { width: min(100% - 32px, 1160px); }
-      .site-header { min-height: 68px; }
-      .brand-name strong { font-size: 12px; }
-      .brand-name small { font-size: 9px; }
-      .header-link { font-size: 9px; }
-      .nav-links { justify-content: space-between; gap: 10px; }
-      .nav-links a { font-size: 12px; }
-      .hero { padding-block: 48px 70px; }
-      h1 { font-size: clamp(40px, 12vw, 54px); }
-      .hero-intro { font-size: 14px; }
-      .button { min-height: 44px; padding-inline: 13px; font-size: 12px; }
-      .preview-wrap { padding: 9px; }
-      .fact { padding: 15px 12px; }
-      .fact-value { font-size: 12px; }
-      .section { padding-block: 70px; }
-      .details-section, .install-section { padding-top: 0; }
-      .state-list { gap: 7px; padding: 10px; }
-      .state-item { gap: 7px; padding: 8px; }
-      .state-item strong { font-size: 11px; }
-      .feature { padding: 17px 13px; }
-      .feature h3 { margin-top: 16px; font-size: 13px; }
-      .feature p { font-size: 11px; }
-      .spec-row { grid-template-columns: 98px minmax(0, 1fr); gap: 8px; }
-      .id-row { align-items: flex-start; flex-direction: column; }
-      .site-footer { align-items: flex-start; flex-direction: column; }
+    @media (max-width: 520px) {
+      .shell, .site-header { width: min(100% - 28px, 1200px); }
+      .palette-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { border-right: 0; border-bottom: 1px solid var(--line-soft); }
+      .feature:last-child { border-bottom: 0; }
+      .preview-caption { flex-direction: column; align-items: flex-start; }
+      .hero-xp-mini { max-width: none; width: 100%; }
+      .nav-strip { grid-template-columns: 1fr; }
+      .id-row { flex-direction: column; align-items: flex-start; }
+      .header-actions .header-pill:first-child { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
     }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#main-content">跳转到主要内容</a>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="深板岩之夜首页">
-      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="brand-name"><strong>深板岩之夜</strong><small>DEEPSLATE / PI THEME</small></span>
-    </a>
-    <nav class="nav-links" aria-label="页面导航">
-      <a href="#experience">主题体验</a>
-      <a href="#details">设计细节</a>
-      <a href="#install">安装与兼容</a>
-    </nav>
-    <a class="header-link" href="https://github.com/AYANE225/pi-theme-deepslate" target="_blank" rel="noopener noreferrer">GITHUB <span>↗</span></a>
-  </header>
+
+  <div class="header-outer">
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="深板岩之夜首页">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name"><strong>深板岩之夜</strong><small>DEEPSLATE · v1.0.4</small></span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#experience">交互体验</a>
+        <a href="#architecture">为什么是 ui.theme</a>
+        <a href="#details">色卡与设计</a>
+        <a href="#install">安装与规格</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-pill" href="https://plugins.aiuo.net/plugins/community.deepslate.pixel-theme" target="_blank" rel="noopener noreferrer">插件市场 <span>↗</span></a>
+        <a class="header-pill" href="https://github.com/AYANE225/pi-theme-deepslate" target="_blank" rel="noopener noreferrer">GITHUB <span>↗</span></a>
+      </div>
+    </header>
+  </div>
 
   <main id="main-content">
     <div class="shell">
       <section class="hero" id="top" aria-labelledby="hero-title">
         <div class="hero-copy reveal">
-          <span class="eyebrow">A QUIET PIXEL WORKSPACE</span>
+          <span class="eyebrow">PI-DESKTOP NATIVE UI.THEME · BUILD 1.0.4</span>
           <h1 id="hero-title"><span class="title-main">深板岩之夜</span><span class="title-sub">· Deepslate</span></h1>
-          <p class="hero-intro">给 PI-Desktop 的一封地下矿洞来信。深色板岩、矿物青与克制的经验绿，让长时间的工作界面安静下来，同时把会话状态与上下文进度留在视线里。</p>
+          <p class="hero-intro">
+            给 PI-Desktop 的一座安静数字矿洞。以深石板灰、矿物青与克制的经验绿，通过<strong> 100% 纯 CSS 插件</strong>雕琢像素纹理、石质倒角、实时上下文经验槽与清晰操作标签，同时把阅读区毫无干扰地留给正文与代码。
+          </p>
           <div class="hero-actions">
             <a class="button button-primary" href="https://github.com/AYANE225/pi-theme-deepslate/releases/latest" target="_blank" rel="noopener noreferrer">
-              获取最新安装包
+              下载 v1.0.4 (.piplug)
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v7m0 0 3-3m-3 3-3-3M3 10.5v2h10v-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="square"/></svg>
+            </a>
+            <a class="button button-teal" href="https://plugins.aiuo.net/plugins/community.deepslate.pixel-theme" target="_blank" rel="noopener noreferrer">
+              插件市场详情 <span aria-hidden="true">↗</span>
             </a>
             <a class="button button-quiet" href="https://github.com/AYANE225/pi-theme-deepslate" target="_blank" rel="noopener noreferrer">
               查看源码 <span aria-hidden="true">↗</span>
             </a>
           </div>
-          <div class="hero-note" aria-label="项目特性">
-            <span>免费开源</span><span>仅本地主题样式</span><span>无网络权限</span>
+          <div class="hero-note" aria-label="核心特性">
+            <span>MIT 免费开源</span>
+            <span>零运行期 JS</span>
+            <span>仅 ui.theme 权限</span>
+            <span>零网络请求</span>
           </div>
         </div>
 
         <figure class="preview-wrap reveal reveal-delay-1">
-          <a class="preview-window" href="assets/preview-rich.png" target="_blank" rel="noopener noreferrer">
-            <div class="window-bar"><i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i><span>放大封面 ↗</span></div>
-            <img class="preview-image" src="assets/preview-rich.png" width="2560" height="1440" alt="深板岩之夜像素矿洞封面，展示 PI-Desktop 侧栏、上下文经验条和四种会话状态">
-          </a>
+          <div class="window-bar">
+            <div class="win-left">
+              <i class="window-dot"></i><i class="window-dot"></i><i class="window-dot"></i>
+              <span style="margin-left:6px">PI-Desktop · Deepslate</span>
+            </div>
+            <div class="preview-tabs" role="tablist" aria-label="实机预览视图切换">
+              <button class="preview-tab" id="tab-cover" type="button" role="tab" aria-selected="true" data-src="assets/preview-rich.png" data-res="2560×1440" data-label="像素矿洞封面总览">封面总览</button>
+              <button class="preview-tab" id="tab-full" type="button" role="tab" aria-selected="false" data-src="assets/preview.png" data-res="2560×1392" data-label="PI-Desktop 完整工作区实机截图">完整实机</button>
+            </div>
+          </div>
+          <button class="preview-stage" id="preview-trigger" type="button" aria-label="放大查看高清实机截图">
+            <img class="preview-image" id="hero-preview-img" src="assets/preview-rich.png" width="2560" height="1440" alt="深板岩之夜像素矿洞封面，展示 PI-Desktop 侧栏、上下文经验条和四种会话状态">
+            <span class="preview-zoom-hint" id="preview-zoom-hint">点击放大 · 2560×1440 ↗</span>
+          </button>
           <figcaption class="preview-caption">
-            <a href="assets/preview.png" target="_blank" rel="noopener noreferrer">查看完整界面截图 ↗</a>
-            <b>BUILD 1.0.3</b>
+            <div class="hero-xp-mini">
+              <span>CTX XP 68%</span>
+              <div class="xp-pixel-bar sm" style="--crop:32%"></div>
+            </div>
+            <div class="preview-caption-links">
+              <a href="assets/preview.png" target="_blank" rel="noopener noreferrer">原图直链 ↗</a>
+              <b>BUILD 1.0.4</b>
+            </div>
           </figcaption>
         </figure>
       </section>
 
-      <section class="fact-rail" aria-label="插件概览">
+      <section class="fact-rail" aria-label="插件核心参数">
         <div class="fact"><span class="fact-label">PLUGIN ID</span><span class="fact-value">community.deepslate.pixel-theme</span></div>
-        <div class="fact"><span class="fact-label">VERSION</span><span class="fact-value">1.0.3</span></div>
+        <div class="fact"><span class="fact-label">LATEST BUILD</span><span class="fact-value green">v1.0.4 · Pure CSS</span></div>
         <div class="fact"><span class="fact-label">HOST APP</span><span class="fact-value">PI-Desktop ≥ 0.15.6</span></div>
-        <div class="fact"><span class="fact-label">ACCESS</span><span class="fact-value">ui.theme · no network</span></div>
+        <div class="fact"><span class="fact-label">PRIVACY BOUNDARY</span><span class="fact-value teal">ui.theme · 零联网</span></div>
       </section>
 
+      <!-- SECTION 01: INTERACTIVE PIXEL EXPERIENCE -->
       <section class="section" id="experience" aria-labelledby="experience-title">
         <div class="section-heading">
           <div>
-            <span class="micro-label">01 / SMALL DETAILS, CLEAR SIGNALS</span>
-            <h2 id="experience-title">让状态有自己的像素。</h2>
+            <span class="micro-label">01 / LIVE PURE-CSS INTERACTIONS</span>
+            <h2 id="experience-title">不写一行 JS，让状态拥有<span class="accent">「像素信号」</span>。</h2>
           </div>
-          <p>不是额外的仪表盘，而是把 PI-Desktop 已有的信息用更清晰的主题语言呈现。</p>
+          <p>直接用主题内置的真实像素贴图与 v1.0.4 控件样式，在网页里试一试进入 PI-Desktop 后的视觉手感。</p>
         </div>
+
         <div class="experience-grid">
           <article class="panel">
-            <div class="panel-head"><strong>上下文经验条</strong><code>CONTEXT / DEMO</code></div>
+            <div class="panel-head"><strong>实时上下文经验槽（Live Context XP Bar）</strong><code>:HAS() + CLIP-PATH</code></div>
             <div class="xp-content">
-              <div class="xp-label-row"><span>已使用上下文</span><output class="xp-value" id="usage-readout" for="usage-range">68%</output></div>
-              <div class="xp-track" id="context-meter" role="progressbar" aria-label="演示的上下文使用率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-valuetext="上下文使用率 68%">
-                <div class="xp-fill" id="xp-fill"></div>
+              <div class="xp-stage-box">
+                <div class="xp-label-row">
+                  <span id="xp-stage-desc">深度开发 · 稳定推进</span>
+                  <output class="xp-value" id="usage-readout" for="usage-range">USED 68%</output>
+                </div>
+                <div class="xp-pixel-bar" id="context-meter" role="progressbar" aria-label="演示的上下文使用率" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" aria-valuetext="上下文使用率 68%" style="--crop:32%"></div>
+                <div class="xp-hidden-msg" id="xp-hidden-msg">当前客户端未提供上下文百分比 — 经验槽自动隐藏，不渲染假数据</div>
+                <div class="xp-ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
               </div>
-              <div class="xp-ticks" aria-hidden="true"><span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span></div>
-              <label class="range-label" for="usage-range">拖动滑块，预览经验条变化</label>
-              <input class="xp-range" id="usage-range" type="range" min="0" max="100" value="68" step="1" aria-describedby="xp-disclaimer">
-              <p class="xp-foot" id="xp-disclaimer">交互演示数据，不读取当前会话。主题中的经验条跟随 PI-Desktop 提供的上下文百分比；数据不可用时会自动隐藏。</p>
+
+              <div class="xp-presets" role="group" aria-label="上下文场景预设">
+                <button class="preset-btn" type="button" data-val="24" aria-pressed="false">新开任务 24%</button>
+                <button class="preset-btn" type="button" data-val="68" aria-pressed="true">深度开发 68%</button>
+                <button class="preset-btn" type="button" data-val="92" aria-pressed="false">接近压缩 92%</button>
+                <button class="preset-btn" type="button" data-val="none" aria-pressed="false">无数据时隐藏</button>
+              </div>
+
+              <div>
+                <label class="range-label" for="usage-range">或拖动滑块，实时感受像素经验槽裁切变化</label>
+                <input class="xp-range" id="usage-range" type="range" min="0" max="100" value="68" step="1" aria-describedby="xp-disclaimer">
+              </div>
+
+              <div class="code-snippet" aria-label="纯 CSS 经验槽原理代码">
+                <div><span class="c">/* 零 JS：读取宿主无障碍 aria-label 百分比，双向校准已用/剩余 */</span></div>
+                <div><span class="k">.composer-shell:has</span>([aria-label*=<span class="v" id="code-pct">"68%"</span>]) { <span class="k">--xp</span>: <span class="v" id="code-xp">68%</span>; }</div>
+                <div><span class="k">.composer-toolbar::after</span> { <span class="k">clip-path</span>: inset(0 <span class="v" id="code-crop">32%</span> 0 0); }</div>
+              </div>
+
+              <p class="xp-foot" id="xp-disclaimer">演示数据仅在当前网页本地模拟，不读取你的任何会话。在 PI-Desktop 中，经验槽会随宿主提供的上下文百分比自动响应。</p>
             </div>
           </article>
+
           <article class="panel" aria-labelledby="session-states-title">
-            <div class="panel-head"><strong id="session-states-title">会话状态一览</strong><code>SESSION / SIGNALS</code></div>
-            <div class="state-list">
-              <div class="state-item"><i class="state-pixel" aria-hidden="true"></i><span><strong>运行中</strong><small>工作正在继续</small></span></div>
-              <div class="state-item"><i class="state-pixel" aria-hidden="true"></i><span><strong>需要许可</strong><small>等待你的确认</small></span></div>
-              <div class="state-item"><i class="state-pixel" aria-hidden="true"></i><span><strong>已完成</strong><small>本轮任务结束</small></span></div>
-              <div class="state-item"><i class="state-pixel" aria-hidden="true"></i><span><strong>遇到错误</strong><small>需要进一步查看</small></span></div>
+            <div class="panel-head"><strong id="session-states-title">原创像素状态图标 &amp; 侧栏导航</strong><code>100% ORIGINAL ART</code></div>
+            <div class="icons-body">
+              <div class="state-list">
+                <div class="state-item">
+                  <div class="pixel-icon-box"><div class="pixel-icon" style="background-image:var(--state-running)" aria-hidden="true"></div></div>
+                  <span><strong style="color:var(--gold)">运行中</strong><small>任务正在持续执行</small></span>
+                </div>
+                <div class="state-item">
+                  <div class="pixel-icon-box"><div class="pixel-icon" style="background-image:var(--state-permission)" aria-hidden="true"></div></div>
+                  <span><strong style="color:var(--teal)">需要许可</strong><small>等待你确认权限</small></span>
+                </div>
+                <div class="state-item">
+                  <div class="pixel-icon-box"><div class="pixel-icon" style="background-image:var(--state-completed)" aria-hidden="true"></div></div>
+                  <span><strong style="color:var(--green-bright)">已完成</strong><small>本轮输出已结束</small></span>
+                </div>
+                <div class="state-item">
+                  <div class="pixel-icon-box"><div class="pixel-icon" style="background-image:var(--state-failed)" aria-hidden="true"></div></div>
+                  <span><strong style="color:var(--red)">遇到错误</strong><small>一眼定位异常会话</small></span>
+                </div>
+              </div>
+
+              <div>
+                <div class="nav-strip-title">SIDEBAR PIXEL NAV TILES · 内联矢量像素图块</div>
+                <div class="nav-strip">
+                  <div class="nav-tile"><i style="background-image:var(--nav-new-task)" aria-hidden="true"></i><span>新建任务</span></div>
+                  <div class="nav-tile"><i style="background-image:var(--nav-scheduled)" aria-hidden="true"></i><span>定时任务</span></div>
+                  <div class="nav-tile"><i style="background-image:var(--nav-plugins)" aria-hidden="true"></i><span>插件管理</span></div>
+                  <div class="nav-tile"><i style="background-image:var(--nav-settings)" aria-hidden="true"></i><span>系统设置</span></div>
+                </div>
+              </div>
             </div>
+          </article>
+        </div>
+
+        <!-- v1.0.4 Interactive Action Clarity Card -->
+        <article class="panel v104-panel" aria-labelledby="v104-title">
+          <div class="panel-head"><strong id="v104-title">v1.0.4 新增：操作清晰可辨（保留原生图标 + 精准短标签）</strong><code>ACCESSIBILITY FIRST</code></div>
+          <div class="v104-body">
+            <div class="v104-demo-group">
+              <div>
+                <div class="v104-row-label">ASSISTANT / USER MESSAGE ACTIONS · 点击体验按压与反馈</div>
+                <div class="action-bar" id="v104-demo-bar">
+                  <button class="ds-action-btn" type="button" data-action="copy">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="8" height="9"/><path d="M3 11V3h8"/></svg>
+                    <span class="btn-txt">复制</span>
+                  </button>
+                  <button class="ds-action-btn" type="button" data-action="branch">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="4" cy="4" r="1.8"/><circle cx="4" cy="12" r="1.8"/><circle cx="12" cy="8" r="1.8"/><path d="M4 5.8v4.4M4 8h6.2"/></svg>
+                    <span>创建分支</span>
+                  </button>
+                  <button class="ds-action-btn" type="button" data-action="regen">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 8a5 5 0 1 1-1.3-3.4M13 3v2.5h-2.5"/></svg>
+                    <span>重新生成</span>
+                  </button>
+                  <button class="ds-action-btn" type="button" data-action="edit">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 13h3l7-7-3-3-7 7v3z"/></svg>
+                    <span>编辑重发</span>
+                  </button>
+                  <button class="ds-action-btn danger" type="button" data-action="delete">
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 4.5h10M6 4.5V3h4v1.5M5 4.5l.6 8.5h4.8L11 4.5"/></svg>
+                    <span>删除</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <div class="v104-row-label">QUEUED PROMPT ACTIONS · 窄队列自动换行 &amp; 尊重禁用状态</div>
+                <div class="action-bar">
+                  <button class="ds-action-btn" type="button" data-action="up">↑ 上移</button>
+                  <button class="ds-action-btn" type="button" data-action="down">↓ 下移</button>
+                  <button class="ds-action-btn send-now" type="button" data-action="send">▶ 立即发送</button>
+                  <button class="ds-action-btn" type="button" disabled>保存中（已禁用）</button>
+                </div>
+              </div>
+              <p class="v104-feedback" id="v104-feedback" aria-live="polite">提示：悬停或点击上方按钮，体验 v1.0.4 的石质凹槽边框、危险态红边与已复制绿框。</p>
+            </div>
+
+            <div class="v104-desc">
+              <strong>绝不按按钮位置盲猜功能</strong>
+              v1.0.4 仅匹配 PI-Desktop 原生无障碍 <code>aria-label</code>（中英文双语），在保留客户端原生 SVG 图标的同时，通过 <code>content: "…" / ""</code> 呈现简洁中文短标签而不重复朗读，并完整兼容键盘焦点、<code>forced-colors</code> 高对比度与 <code>prefers-reduced-motion</code>。
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SECTION 02: CLOSED TOKENS VS OPEN UI.THEME -->
+      <section class="section" id="architecture" aria-labelledby="arch-title">
+        <div class="section-heading">
+          <div>
+            <span class="micro-label">02 / WHY PI-DESKTOP UI.THEME</span>
+            <h2 id="arch-title">AI 客户端的主题，<span class="accent">不该只是换几个色块</span>。</h2>
+          </div>
+          <p>Deepslate 的表现力来自 PI-Desktop 原生开放的标准主题插件协议——不用拆包、不破签名、随版本平滑升级。</p>
+        </div>
+
+        <div class="cmp-cols">
+          <article class="cmp-card cmp-left">
+            <div class="cmp-top">
+              <h3 style="color:#d2d2d8">常见封闭客户端主题</h3>
+              <span class="cmp-badge closed">TOKEN ONLY</span>
+            </div>
+            <div class="token-box">
+              <div>{ "surface": "#18181b", "ink": "#f2f2f2", "accent": "#a4e777", "contrast": 60 }</div>
+              <div style="color:#6d6d78">// 严格限制为少量配色字段，无法注入任何自定义 CSS 表现</div>
+              <div class="token-swatches">
+                <span class="mini-swatch"><i style="background:#18181b"></i>surface</span>
+                <span class="mini-swatch"><i style="background:#f2f2f2"></i>ink</span>
+                <span class="mini-swatch"><i style="background:#a4e777"></i>accent</span>
+                <span class="mini-swatch"><i style="background:#8cde94"></i>diff+</span>
+                <span class="mini-swatch"><i style="background:#ff9389"></i>diff-</span>
+              </div>
+            </div>
+            <ul class="cmp-list">
+              <li><i class="cmp-ico no" aria-hidden="true">×</i><div><strong>无法定义材质与纹理</strong><span> — 永远停留在纯色底板，难以呈现板岩、纸感或像素凹凸层次。</span></div></li>
+              <li><i class="cmp-ico no" aria-hidden="true">×</i><div><strong>无法调整组件形态</strong><span> — 侧栏、按钮、输入槽的边框、倒角与反馈全被宿主写死。</span></div></li>
+              <li><i class="cmp-ico no" aria-hidden="true">×</i><div><strong>无法构建状态 HUD</strong><span> — 无法基于会话进度或上下文百分比定制像素化反馈。</span></div></li>
+              <li><i class="cmp-ico no" aria-hidden="true">×</i><div><strong>改包魔改脆弱易碎</strong><span> — 签名校验与自动更新会让非官方魔改在下次升级瞬间失效。</span></div></li>
+            </ul>
+          </article>
+
+          <article class="cmp-card cmp-right">
+            <div class="cmp-top">
+              <h3 style="color:#fff">PI-Desktop <span style="color:var(--green)">ui.theme</span> 插件体系</h3>
+              <span class="cmp-badge open">NATIVE PLUGIN API</span>
+            </div>
+            <div class="plugin-box">
+              <div>
+                <div><span style="color:var(--teal)">"permissions"</span>: [<span style="color:var(--green)">"ui.theme"</span>],</div>
+                <div><span style="color:var(--teal)">"contributes"</span>: { <span style="color:var(--gold)">"themes"</span>: [{</div>
+                <div>&nbsp;&nbsp;"id": "deepslate", "path": "deepslate.css"</div>
+                <div>}] } <span style="color:#708d76">// 原生加载，零改包</span></div>
+              </div>
+              <div class="stone-demo">
+                <button class="stone-demo-btn" id="stone-demo-btn" type="button">按一下：像素石质按钮</button>
+                <div class="xp-pixel-bar sm" id="stone-demo-xp" style="--crop:26%"></div>
+              </div>
+            </div>
+            <ul class="cmp-list">
+              <li><i class="cmp-ico yes" aria-hidden="true">✓</i><div><strong>完整 CSS 创作自由</strong><span> — 自由编排原创纹理、石质明暗倒角、暗色矿洞渐变与微光边界。</span></div></li>
+              <li><i class="cmp-ico yes" aria-hidden="true">✓</i><div><strong>内嵌字体与原创像素图标</strong><span> — 内置 GNU Unifont 子集点阵字与 Data URI 像素图块，纯离线加载。</span></div></li>
+              <li><i class="cmp-ico yes" aria-hidden="true">✓</i><div><strong>零 JS 状态感知 HUD</strong><span> — 借助宿主无障碍属性与 <code>:has()</code>，纯样式驱动实时经验槽。</span></div></li>
+              <li><i class="cmp-ico yes" aria-hidden="true">✓</i><div><strong>一键打包 <code>.piplug</code> 优雅分发</strong><span> — 仅需 <code>ui.theme</code> 权限，市场直装，开关即切回默认外观。</span></div></li>
+            </ul>
           </article>
         </div>
       </section>
 
-      <section class="section details-section" id="details" aria-labelledby="details-title">
+      <!-- SECTION 03: PALETTE & DESIGN PILLARS -->
+      <section class="section" id="details" aria-labelledby="details-title">
         <div class="section-heading">
           <div>
-            <span class="micro-label">02 / BUILT FOR THE WORKSPACE</span>
-            <h2 id="details-title">像素感，服务于可读性。</h2>
+            <span class="micro-label">03 / MINERAL PALETTE &amp; CRAFT</span>
+            <h2 id="details-title">克制的矿脉色彩，<span class="accent">像素感服务于可读性</span>。</h2>
           </div>
-          <p>矿石般的点缀只负责提示；正文、代码与系统指针，仍然尊重你熟悉的使用习惯。</p>
+          <p>点击任意色块即可复制色值；矿石高光只负责提示，正文、Markdown 与代码块永远保持清爽易读。</p>
         </div>
+
+        <div class="palette-bar" role="group" aria-label="深板岩之夜核心色卡，点击可复制">
+          <button class="pal-btn" type="button" data-hex="#18181b"><div class="pal-chip" style="background:#18181b"></div><div class="pal-meta"><strong>深板岩底</strong><span>#18181b</span></div></button>
+          <button class="pal-btn" type="button" data-hex="#29292d"><div class="pal-chip" style="background:#29292d"></div><div class="pal-meta"><strong>石块表面</strong><span>#29292d</span></div></button>
+          <button class="pal-btn" type="button" data-hex="#a4e777"><div class="pal-chip" style="background:#a4e777"></div><div class="pal-meta"><strong>经验绿</strong><span>#a4e777</span></div></button>
+          <button class="pal-btn" type="button" data-hex="#76e6e0"><div class="pal-chip" style="background:#76e6e0"></div><div class="pal-meta"><strong>矿物青</strong><span>#76e6e0</span></div></button>
+          <button class="pal-btn" type="button" data-hex="#ffca77"><div class="pal-chip" style="background:#ffca77"></div><div class="pal-meta"><strong>矿灯金</strong><span>#ffca77</span></div></button>
+          <button class="pal-btn" type="button" data-hex="#c9a5ff"><div class="pal-chip" style="background:#c9a5ff"></div><div class="pal-meta"><strong>紫晶微光</strong><span>#c9a5ff</span></div></button>
+        </div>
+        <p class="palette-toast" id="palette-toast" role="status" aria-live="polite"></p>
+
         <div class="feature-grid">
-          <article class="feature"><span class="feature-index">A / LIVE CONTEXT</span><h3>会变化的经验条</h3><p>显示已用上下文比例，即使宿主切换为显示剩余容量也保持语义一致；缺少数据时不显示。</p><div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-          <article class="feature"><span class="feature-index">B / SESSION STATES</span><h3>一眼读懂会话</h3><p>为运行、等待许可、完成与失败提供清晰区分的像素状态标记。</p><div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-          <article class="feature"><span class="feature-index">C / COHESIVE SURFACES</span><h3>统一的板岩质感</h3><p>侧栏、菜单、设置卡片与选择器共享方正边框和凿刻般的明暗层次。</p><div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
-          <article class="feature"><span class="feature-index">D / READABLE BY DESIGN</span><h3>把字留给内容</h3><p>点阵字形只用于导航和少数控件；正文和代码保留常规字体，系统鼠标指针也不被覆盖。</p><div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="feature">
+            <span class="feature-index">A / LIVE CONTEXT</span>
+            <h3>会变化的经验槽</h3>
+            <p>输入区上沿实时显示已用上下文比例，兼容「已用」与「剩余」两种宿主语义；无数据时优雅隐藏。</p>
+            <div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="feature">
+            <span class="feature-index">B / SESSION SIGNALS</span>
+            <h3>一眼读懂会话状态</h3>
+            <p>运行中、等待授权、已完成与遇到错误均配独立原创像素图块与矿脉色，长任务切换一目了然。</p>
+            <div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="feature">
+            <span class="feature-index">C / COHESIVE SURFACES</span>
+            <h3>统一的凿刻石质层次</h3>
+            <p>侧栏、菜单、弹窗、计划任务、插件卡片与设置项共享方正明暗倒角，视觉语言从头到尾完整统一。</p>
+            <div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
+          <article class="feature">
+            <span class="feature-index">D / READABLE BY DESIGN</span>
+            <h3>把字留给内容本身</h3>
+            <p>点阵字体仅用于导航与少量控件；正文、Markdown 与代码块完整保留常规易读字体，不覆盖系统鼠标光标。</p>
+            <div class="feature-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </article>
         </div>
       </section>
 
-      <section class="section install-section" id="install" aria-labelledby="install-title">
+      <!-- SECTION 04: INSTALL, CHANGELOG & TRANSPARENT SPEC -->
+      <section class="section" id="install" aria-labelledby="install-title">
         <div class="section-heading">
           <div>
-            <span class="micro-label">03 / READY WHEN YOU ARE</span>
-            <h2 id="install-title">下到本地，几步启用。</h2>
+            <span class="micro-label">04 / READY IN 10 SECONDS</span>
+            <h2 id="install-title">下到本地或市场直装，<span class="accent">10 秒点亮矿灯</span>。</h2>
           </div>
-          <p>轻量、开源，按 PI-Desktop 原生主题插件格式打包。</p>
+          <p>按 PI-Desktop 原生主题插件规范打包，零改包、零隐私侵入，随时一键切回默认外观。</p>
         </div>
+
         <div class="install-layout">
           <article class="install-card">
-            <span class="micro-label">INSTALL / 01</span>
-            <h2>把矿灯带回工作区。</h2>
-            <p>从 GitHub Releases 获取最新的 <code>.piplug</code> 安装包，然后在 PI-Desktop 插件页面从本地文件安装。</p>
+            <span class="micro-label">INSTALL GUIDE</span>
+            <h2>把矿灯带回你的工作区。</h2>
+            <p>可以直接在 PI-Desktop 插件市场搜索「深板岩之夜」，或从 GitHub Releases 下载最新版 <code>.piplug</code> 本地导入。</p>
             <ol class="install-steps">
-              <li><div><strong>打开最新版本</strong><span>前往 Releases 最新版页面，选择可用的 <code>.piplug</code> 安装包。</span></div></li>
-              <li><div><strong>从本地文件安装</strong><span>在 PI-Desktop 的插件页面导入刚下载的文件。</span></div></li>
-              <li><div><strong>启用主题</strong><span>进入「设置 → 外观 → 主题」，选择「深板岩之夜 · Deepslate」。</span></div></li>
+              <li><div><strong>获取安装包</strong><span>前往插件市场直装，或到 GitHub Releases 下载最新 <code>.piplug</code> 安装包。</span></div></li>
+              <li><div><strong>核对最小权限并导入</strong><span>在 PI-Desktop「插件管理 → 从本地文件安装」导入，确认仅需 <code>ui.theme</code> 权限。</span></div></li>
+              <li><div><strong>即刻切换生效</strong><span>打开「设置 → 外观 → 主题」，选择「深板岩之夜 · Deepslate」，无需重启。</span></div></li>
             </ol>
-            <a class="button button-primary release-link" href="https://github.com/AYANE225/pi-theme-deepslate/releases/latest" target="_blank" rel="noopener noreferrer">前往最新 Release <span aria-hidden="true">↗</span></a>
+            <div class="install-ctas">
+              <a class="button button-primary" href="https://github.com/AYANE225/pi-theme-deepslate/releases/latest" target="_blank" rel="noopener noreferrer">下载最新 Release ↗</a>
+              <a class="button button-quiet" href="https://plugins.aiuo.net/plugins/community.deepslate.pixel-theme" target="_blank" rel="noopener noreferrer">打开插件市场条目 ↗</a>
+            </div>
+
+            <div class="changelog-box">
+              <span class="micro-label">RECENT UPDATES</span>
+              <ul class="changelog-list">
+                <li><b>v1.0.4</b><span>消息与队列按钮保留原生图标并按无障碍标签显示清晰短标签，窄队列自动换行且尊重禁用状态。</span></li>
+                <li><b>v1.0.3</b><span>双向校准上下文经验条「已用 / 剩余」语义方向，缺失百分比数据时自动隐藏。</span></li>
+                <li><b>v1.0.2</b><span>完善像素窗口边框、上下文 XP 体验与插件市场图标及预览资产。</span></li>
+              </ul>
+            </div>
           </article>
+
           <aside class="install-card fact-card" aria-labelledby="spec-title">
             <div>
-              <span class="micro-label">PLUGIN / SPEC</span>
+              <span class="micro-label">TRANSPARENT SPEC</span>
               <h3 id="spec-title">透明的权限与兼容信息</h3>
               <dl class="spec-list">
                 <div class="spec-row"><dt>插件名称</dt><dd>深板岩之夜 · Deepslate</dd></div>
-                <div class="spec-row"><dt>版本</dt><dd>1.0.3</dd></div>
-                <div class="spec-row"><dt>最低版本</dt><dd>PI-Desktop ≥ 0.15.6</dd></div>
-                <div class="spec-row"><dt>权限</dt><dd>ui.theme</dd></div>
-                <div class="spec-row"><dt>网络访问</dt><dd>无</dd></div>
-                <div class="spec-row"><dt>插件 ID</dt><dd class="id-row"><code id="plugin-id">community.deepslate.pixel-theme</code><button class="copy-button" id="copy-id" type="button">复制 ID</button></dd></div>
+                <div class="spec-row"><dt>当前版本</dt><dd style="color:var(--green-bright)">1.0.4</dd></div>
+                <div class="spec-row"><dt>宿主兼容</dt><dd>PI-Desktop ≥ 0.15.6</dd></div>
+                <div class="spec-row"><dt>申请权限</dt><dd style="color:var(--teal)">仅 ui.theme</dd></div>
+                <div class="spec-row"><dt>运行逻辑</dt><dd>0 行 JS · 纯静态 CSS</dd></div>
+                <div class="spec-row"><dt>网络与遥测</dt><dd>无网络权限 · 零数据收集</dd></div>
+                <div class="spec-row"><dt>开源协议</dt><dd>MIT（内嵌 Unifont 子集 OFL 1.1）</dd></div>
+                <div class="spec-row">
+                  <dt>插件 ID</dt>
+                  <dd class="id-row">
+                    <code id="plugin-id">community.deepslate.pixel-theme</code>
+                    <button class="copy-button" id="copy-id" type="button">复制 ID</button>
+                  </dd>
+                </div>
               </dl>
               <p class="copy-feedback" id="copy-feedback" role="status" aria-live="polite" hidden></p>
             </div>
-            <div class="note-card"><strong>兼容性提示：</strong>主题依赖 PI-Desktop 当前 UI 结构；未来客户端版本调整界面后，部分样式可能需要更新。</div>
+            <div class="note-card">
+              <strong>兼容性与原创声明：</strong>主题部分细节依赖 PI-Desktop 当前 UI 结构，未来宿主调整界面时会持续跟进适配。所有像素图块与徽标均为独立原创绘制，不含 Minecraft 客户端贴图、截图或官方商标，永久免费开源。
+            </div>
           </aside>
         </div>
       </section>
 
       <footer class="site-footer">
-        <p>独立创作 · 不含游戏官方贴图或商标 · MIT License</p>
-        <div class="footer-links"><a href="https://github.com/AYANE225/pi-theme-deepslate" target="_blank" rel="noopener noreferrer">源码仓库</a><a href="https://github.com/AYANE225/pi-theme-deepslate/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">许可说明</a></div>
+        <p>挖开岩层，开始专注。 · 独立原创美术 · MIT License · GNU Unifont 15.1.05 (OFL 1.1)</p>
+        <div class="footer-links">
+          <a href="https://github.com/AYANE225/pi-theme-deepslate" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
+          <a href="https://plugins.aiuo.net/plugins/community.deepslate.pixel-theme" target="_blank" rel="noopener noreferrer">插件市场</a>
+          <a href="https://github.com/AYANE225/pi-theme-deepslate/releases/latest" target="_blank" rel="noopener noreferrer">Releases</a>
+          <a href="https://github.com/AYANE225/pi-theme-deepslate/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT 许可</a>
+          <a href="https://github.com/AYANE225/pi-theme-deepslate/blob/main/Unifont-LICENSE.txt" target="_blank" rel="noopener noreferrer">字体许可</a>
+        </div>
       </footer>
     </div>
   </main>
+
+  <dialog class="lightbox" id="lightbox" aria-label="高清实机截图放大预览">
+    <div class="lb-bar">
+      <span id="lb-title">深板岩之夜 · 封面总览 (2560×1440)</span>
+      <div class="lb-actions">
+        <a class="lb-btn" id="lb-open-raw" href="assets/preview-rich.png" target="_blank" rel="noopener noreferrer">新标签打开原图 ↗</a>
+        <button class="lb-btn" id="lb-close" type="button">关闭 (Esc)</button>
+      </div>
+    </div>
+    <img class="lb-img" id="lb-img" src="assets/preview-rich.png" alt="深板岩之夜高清预览大图">
+  </dialog>
+
   <script>
     (() => {
+      // Clipboard helper with fallback
+      const copyText = async (text) => {
+        const fallback = (val) => {
+          const el = document.createElement('textarea');
+          el.value = val;
+          el.setAttribute('readonly', '');
+          el.style.position = 'fixed';
+          el.style.opacity = '0';
+          document.body.appendChild(el);
+          el.select();
+          const ok = document.execCommand('copy');
+          el.remove();
+          return ok;
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          try {
+            await navigator.clipboard.writeText(text);
+            return true;
+          } catch {
+            return fallback(text);
+          }
+        }
+        return fallback(text);
+      };
+
+      // Hero preview tab switcher & Lightbox
+      const previewTabs = document.querySelectorAll('.preview-tab');
+      const heroImg = document.getElementById('hero-preview-img');
+      const zoomHint = document.getElementById('preview-zoom-hint');
+      const previewTrigger = document.getElementById('preview-trigger');
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbTitle = document.getElementById('lb-title');
+      const lbOpenRaw = document.getElementById('lb-open-raw');
+      const lbClose = document.getElementById('lb-close');
+      let activePreview = { src: 'assets/preview-rich.png', res: '2560×1440', label: '像素矿洞封面总览' };
+
+      previewTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          previewTabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+          activePreview = {
+            src: tab.dataset.src,
+            res: tab.dataset.res,
+            label: tab.dataset.label
+          };
+          heroImg.src = activePreview.src;
+          heroImg.alt = `深板岩之夜 · ${activePreview.label}`;
+          zoomHint.textContent = `点击放大 · ${activePreview.res} ↗`;
+        });
+      });
+
+      previewTrigger.addEventListener('click', () => {
+        lbImg.src = activePreview.src;
+        lbTitle.textContent = `深板岩之夜 · ${activePreview.label} (${activePreview.res})`;
+        lbOpenRaw.href = activePreview.src;
+        if (typeof lightbox.showModal === 'function') {
+          lightbox.showModal();
+        } else {
+          window.open(activePreview.src, '_blank', 'noopener,noreferrer');
+        }
+      });
+      lbClose.addEventListener('click', () => lightbox.close());
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) lightbox.close();
+      });
+
+      // Live Context XP Bar demo
       const range = document.getElementById('usage-range');
-      const fill = document.getElementById('xp-fill');
       const meter = document.getElementById('context-meter');
       const readout = document.getElementById('usage-readout');
+      const stageDesc = document.getElementById('xp-stage-desc');
+      const hiddenMsg = document.getElementById('xp-hidden-msg');
+      const presetBtns = document.querySelectorAll('.preset-btn');
+      const codePct = document.getElementById('code-pct');
+      const codeXp = document.getElementById('code-xp');
+      const codeCrop = document.getElementById('code-crop');
 
-      const updateUsage = () => {
-        const value = Number(range.value);
-        fill.style.width = `${value}%`;
-        readout.value = `${value}%`;
-        readout.textContent = `${value}%`;
-        meter.setAttribute('aria-valuenow', String(value));
-        meter.setAttribute('aria-valuetext', `上下文使用率 ${value}%`);
+      const setUsage = (val) => {
+        if (val === 'none') {
+          meter.dataset.hidden = 'true';
+          hiddenMsg.dataset.visible = 'true';
+          readout.textContent = 'NO DATA';
+          readout.className = 'xp-value empty';
+          stageDesc.textContent = '缺省模式 · 未提供上下文百分比';
+          codePct.textContent = '"N/A"';
+          codeXp.textContent = 'hidden';
+          codeCrop.textContent = '100%';
+          return;
+        }
+        const n = Math.max(0, Math.min(100, Number(val)));
+        const crop = 100 - n;
+        meter.dataset.hidden = 'false';
+        hiddenMsg.dataset.visible = 'false';
+        meter.style.setProperty('--crop', `${crop}%`);
+        meter.setAttribute('aria-valuenow', String(n));
+        meter.setAttribute('aria-valuetext', `上下文使用率 ${n}%`);
+        range.value = String(n);
+        readout.textContent = `USED ${n}%`;
+        readout.className = n >= 85 ? 'xp-value warn' : 'xp-value';
+        stageDesc.textContent = n < 40 ? '新开任务 · 充裕上下文' : n < 85 ? '深度开发 · 稳定推进' : '长程上下文 · 接近压缩线';
+        codePct.textContent = `"${n}%"`;
+        codeXp.textContent = `${n}%`;
+        codeCrop.textContent = `${crop}%`;
       };
-      range.addEventListener('input', updateUsage);
 
+      range.addEventListener('input', () => {
+        presetBtns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+        setUsage(range.value);
+      });
+
+      presetBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          presetBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+          setUsage(btn.dataset.val);
+        });
+      });
+
+      // v1.0.4 action playground
+      const v104Feedback = document.getElementById('v104-feedback');
+      const actionMessages = {
+        copy: '已触发「复制」— 按钮切入已复制绿框状态，2 秒后自动恢复。',
+        branch: '已触发「创建分支」— 精确匹配 aria-label="从此回复创建分支"。',
+        regen: '已触发「重新生成」— 保留 PI-Desktop 原生 SVG 图标与键盘焦点环。',
+        edit: '已触发「编辑重发」— 用户消息栏专属短标签，不再靠位置猜测。',
+        delete: '已触发「删除」— 危险操作自动带有独立红色左边线与暗红底色。',
+        up: '队列「上移」— 保留原生图标并保持统一石质凹槽尺寸。',
+        down: '队列「下移」— 窄队列容器自动换行，不挤压按钮可读性。',
+        send: '队列「立即发送」— 直接复用客户端提供的实时状态文字。'
+      };
+      document.querySelectorAll('.v104-panel .ds-action-btn:not(:disabled)').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const act = btn.dataset.action;
+          v104Feedback.textContent = actionMessages[act] || '';
+          if (act === 'copy') {
+            const txt = btn.querySelector('.btn-txt');
+            btn.classList.add('copied');
+            txt.textContent = '已复制';
+            clearTimeout(btn._t);
+            btn._t = setTimeout(() => {
+              btn.classList.remove('copied');
+              txt.textContent = '复制';
+            }, 1800);
+          }
+        });
+      });
+
+      // Interactive pixel stone button in architecture section
+      const stoneBtn = document.getElementById('stone-demo-btn');
+      const stoneXp = document.getElementById('stone-demo-xp');
+      let demoCrop = 26;
+      stoneBtn.addEventListener('click', () => {
+        demoCrop = demoCrop <= 10 ? 74 : demoCrop - 16;
+        stoneXp.style.setProperty('--crop', `${demoCrop}%`);
+        stoneBtn.textContent = `已按压 · XP ${100 - demoCrop}%`;
+      });
+
+      // Click-to-copy mineral palette
+      const palToast = document.getElementById('palette-toast');
+      document.querySelectorAll('.pal-btn').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const hex = btn.dataset.hex;
+          const ok = await copyText(hex);
+          palToast.textContent = ok ? `✓ 已复制色值 ${hex}` : `色值：${hex}（请手动复制）`;
+        });
+      });
+
+      // Copy Plugin ID
       const copyButton = document.getElementById('copy-id');
       const pluginId = document.getElementById('plugin-id');
       const feedback = document.getElementById('copy-feedback');
-      const fallbackCopy = (text) => {
-        const temporaryInput = document.createElement('textarea');
-        temporaryInput.value = text;
-        temporaryInput.setAttribute('readonly', '');
-        temporaryInput.style.position = 'fixed';
-        temporaryInput.style.opacity = '0';
-        document.body.appendChild(temporaryInput);
-        temporaryInput.select();
-        const copied = document.execCommand('copy');
-        temporaryInput.remove();
-        return copied;
-      };
       copyButton.addEventListener('click', async () => {
         const text = pluginId.textContent.trim();
         copyButton.disabled = true;
         feedback.hidden = false;
         feedback.dataset.state = 'loading';
         feedback.textContent = '正在复制插件 ID…';
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            try {
-              await navigator.clipboard.writeText(text);
-            } catch {
-              if (!fallbackCopy(text)) throw new Error('copy unavailable');
-            }
-          } else if (!fallbackCopy(text)) {
-            throw new Error('copy unavailable');
-          }
+        const ok = await copyText(text);
+        if (ok) {
           feedback.dataset.state = 'success';
-          feedback.textContent = '已复制。';
-        } catch (error) {
+          feedback.textContent = '✓ 已复制 community.deepslate.pixel-theme';
+        } else {
           feedback.dataset.state = 'error';
-          feedback.textContent = '复制失败；可手动选择上方插件 ID。';
-        } finally {
-          copyButton.disabled = false;
+          feedback.textContent = '复制失败，请手动选择上方插件 ID。';
         }
+        copyButton.disabled = false;
       });
     })();
   </script>

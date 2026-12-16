@@ -493,3 +493,108 @@
   & .file-viewer-image img{border-radius:0;image-rendering:auto}
  }
 }
+
+/* 1.0.4 · Make the action obvious; keep the client's original SVG icons.
+   aria-label remains authoritative for assistive technology. The empty alt
+   on generated text prevents repeating that accessible name. */
+@media(forced-colors:none){
+  :root[data-theme="dark"] .message-actions{
+    max-width:100%;min-width:0;flex-wrap:wrap;align-items:center;gap:4px;transition:none
+  }
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:is(
+    [aria-label="复制"],[aria-label="已复制"],[aria-label="从此回复创建分支"],
+    [aria-label="重新生成"],[aria-label="编辑并重新发送"],[aria-label="删除消息"],
+    [aria-label="Copy" i],[aria-label="Copied" i],[aria-label="Branch from this reply" i],
+    [aria-label="Regenerate" i],[aria-label="Edit and resend" i],[aria-label="Delete message" i]
+  ){
+    display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    box-sizing:border-box;width:max-content;min-width:5em;max-width:100%;height:auto;min-height:28px;
+    padding:4px 8px;border:0;border-radius:0;color:#e8e9ee;background:#242428;
+    box-shadow:var(--mc-slot);font-size:var(--text-sm);line-height:1.4;white-space:nowrap;
+    transition:none
+  }
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:is(
+    [aria-label="复制"],[aria-label="已复制"],[aria-label="从此回复创建分支"],
+    [aria-label="重新生成"],[aria-label="编辑并重新发送"],[aria-label="删除消息"],
+    [aria-label="Copy" i],[aria-label="Copied" i],[aria-label="Branch from this reply" i],
+    [aria-label="Regenerate" i],[aria-label="Edit and resend" i],[aria-label="Delete message" i]
+  )>svg{
+    display:block;flex:none;width:13px;height:13px;visibility:visible;background:none;mask:none
+  }
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:is(
+    [aria-label="复制"],[aria-label="已复制"]
+  )::after{content:"复制" / "";display:inline-block;min-width:4em;text-align:start}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="从此回复创建分支"]::after{content:"创建分支" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="重新生成"]::after{content:"重新生成" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="编辑并重新发送"]::after{content:"编辑重发" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="删除消息"]::after{content:"删除" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:is([aria-label="Copy" i],[aria-label="Copied" i])::after{content:"Copy" / "";display:inline-block;min-width:7ch;text-align:start}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="Branch from this reply" i]::after{content:"Branch" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="Regenerate" i]::after{content:"Regenerate" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="Edit and resend" i]::after{content:"Edit and resend" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon[aria-label="Delete message" i]::after{content:"Delete" / ""}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:enabled:not([aria-disabled=true]):is(:hover,:focus-visible){
+    color:white;background:#38383d;outline:1px solid var(--ds-accent);outline-offset:-1px
+  }
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:enabled:not([aria-disabled=true]):active{box-shadow:inset 2px 2px #111,inset -1px -1px #777}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:focus-visible{outline:2px solid white;outline-offset:2px}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon.danger{color:#ffb5ad;background:#301d23;box-shadow:inset 2px 0 #e97770,var(--mc-slot)}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon.danger:enabled:not([aria-disabled=true]):is(:hover,:focus-visible){color:white;background:#742d2c;outline:1px solid #ffb5ad;outline-offset:-1px}
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon.copied:not(.danger){color:#b5f799;background:#20391f;box-shadow:inset 0 0 0 1px #7dc369}
+  :root[data-theme="dark"] .composer-queued-prompt{min-width:0;flex-wrap:wrap;align-items:center;gap:6px}
+  :root[data-theme="dark"] .composer-queued-prompt-text{flex:1 1 160px;min-width:0;white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
+  :root[data-theme="dark"] .composer-queued-prompt-action,
+  :root[data-theme="dark"] .composer-queued-prompt-send-now{
+    box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+    flex:0 0 auto;width:max-content;min-width:max-content;max-width:100%;height:auto;min-height:28px;
+    padding:4px 8px;border:0;border-radius:0;background:#27282d;color:#ededf0;
+    box-shadow:var(--mc-slot);font-size:var(--text-sm);line-height:1.4;white-space:nowrap;transition:none
+  }
+  :root[data-theme="dark"] .composer-queued-prompt-action>svg{display:block;flex:none;width:13px;height:13px;visibility:visible;background:none;mask:none}
+  :root:lang(zh)[data-theme="dark"] .composer-queued-prompt-move-up::after{content:"上移" / ""}
+  :root:lang(zh)[data-theme="dark"] .composer-queued-prompt-move-down::after{content:"下移" / ""}
+  :root:lang(zh)[data-theme="dark"] .composer-queued-prompt-edit::after{content:"编辑" / ""}
+  :root:lang(zh)[data-theme="dark"] .composer-queued-prompt-remove::after{content:"移除" / ""}
+  :root:lang(en)[data-theme="dark"] .composer-queued-prompt-move-up::after{content:"Up" / ""}
+  :root:lang(en)[data-theme="dark"] .composer-queued-prompt-move-down::after{content:"Down" / ""}
+  :root:lang(en)[data-theme="dark"] .composer-queued-prompt-edit::after{content:"Edit" / ""}
+  :root:lang(en)[data-theme="dark"] .composer-queued-prompt-remove::after{content:"Remove" / ""}
+  :root[data-theme="dark"] .composer-queued-prompt-send-now{
+    min-width:max-content;color:#fff;background:#315a2a;
+    box-shadow:inset 2px 2px #83bf63,inset -2px -2px #142710,0 0 0 1px #050505
+  }
+  :root[data-theme="dark"] .composer-queued-prompt-send-now:disabled{color:#c6c8c6;background:#293026;opacity:1}
+  :root[data-theme="dark"] .composer-queued-prompt-action:enabled:not([aria-disabled=true]):is(:hover,:focus-visible),
+  :root[data-theme="dark"] .composer-queued-prompt-send-now:enabled:not([aria-disabled=true]):is(:hover,:focus-visible){
+    color:white;background:#41434b;outline:1px solid var(--ds-accent);outline-offset:-1px
+  }
+  :root[data-theme="dark"] .composer-queued-prompt-remove{color:#ffb5ad;background:#301d23;box-shadow:inset 2px 0 #e97770,var(--mc-slot)}
+  :root[data-theme="dark"] .composer-queued-prompt-remove:enabled:not([aria-disabled=true]):is(:hover,:focus-visible){
+    color:white;background:#742d2c;outline:1px solid #ffb5ad;outline-offset:-1px
+  }
+  :root[data-theme="dark"] .composer-queued-prompt-action:focus-visible,
+  :root[data-theme="dark"] .composer-queued-prompt-send-now:focus-visible{outline:2px solid white;outline-offset:2px}
+  :root[data-theme="dark"] .composer-queued-prompt-action:disabled,
+  :root[data-theme="dark"] .composer-queued-prompt-action[aria-disabled=true]{color:#999ba3;background:#1c1d21;opacity:1;box-shadow:inset 2px 2px #09090a,inset -1px -1px #555}
+  :root[data-theme="dark"] :is(.composer-queued-prompt-move-up,.composer-queued-prompt-move-down,.composer-queued-prompt-edit,.composer-queued-prompt-remove):is(:disabled,[aria-disabled=true])::after{color:#c1c2c4}
+  @container composer-stack (max-width:560px){
+    :root[data-theme="dark"] .composer-queued-prompt-text{flex:1 1 100%;width:100%;min-width:0}
+    :root[data-theme="dark"] .composer-queued-prompt-move-up{margin-inline-start:auto}
+  }
+  @media(prefers-reduced-motion:reduce){
+    :root[data-theme="dark"] :is(.message-actions,.message-actions>.copy-btn.icon,.composer-queued-prompt,.composer-queued-prompt-action,.composer-queued-prompt-send-now){transition:none!important;animation:none!important}
+  }
+}
+@media(forced-colors:active){
+  :root[data-theme="dark"] .message-actions>button.copy-btn.icon:is(
+    [aria-label="复制"],[aria-label="已复制"],[aria-label="从此回复创建分支"],
+    [aria-label="重新生成"],[aria-label="编辑并重新发送"],[aria-label="删除消息"],
+    [aria-label="Copy" i],[aria-label="Copied" i],[aria-label="Branch from this reply" i],
+    [aria-label="Regenerate" i],[aria-label="Edit and resend" i],[aria-label="Delete message" i]
+  ),
+  :root[data-theme="dark"] :is(.composer-queued-prompt-action,.composer-queued-prompt-send-now){
+    forced-color-adjust:auto;color:ButtonText;background:ButtonFace;border:1px solid ButtonText;box-shadow:none
+  }
+  :root[data-theme="dark"] :is(.composer-queued-prompt-action,.composer-queued-prompt-send-now,.message-actions>.copy-btn.icon):focus-visible{outline:2px solid Highlight;outline-offset:2px}
+  :root[data-theme="dark"] .composer-queued-prompt-remove:enabled:not([aria-disabled=true]):hover{color:HighlightText;background:Highlight}
+}

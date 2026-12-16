@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "community.deepslate.pixel-theme",
   "name": "深板岩之夜 Deepslate",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "author": "Deepslate contributors",
   "description": "Free dark pixel-art theme with live context XP and semantic session icons.",
   "main": "main.js",
